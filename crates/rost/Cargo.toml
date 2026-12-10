@@ -1,0 +1,16 @@
+[package]
+name = "rost"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Rost – Rust auf Deutsch"
+
+[dependencies]
+ra-ap-rustc_lexer = "=0.189.0"
+unicode-normalization = "0.1"
+unicode-ident = "1"
+toml = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"

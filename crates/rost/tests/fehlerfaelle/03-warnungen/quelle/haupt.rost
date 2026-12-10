@@ -1,0 +1,13 @@
+benutze standard::sammlungen::Streutabelle;
+funktion haupt() {
+    sei unbenutzt = 5;
+    sei veränderlich k = 1;
+    zeilenausgabe!("{}", k);
+    zurück;
+    zeilenausgabe!("nie");
+}
+funktion tot() {}
+struktur kleiner_name;
+funktion GrosseFunktion() {}
+funktion ergebnis() -> Ergebnis<(), ()> { Gut(()) }
+funktion nutze() { ergebnis(); }

@@ -1,0 +1,35 @@
+// Deklarative Makros mit `makro_regeln!`.
+
+makro_regeln! quadrat {
+    ($x:ausdruck) => {
+        $x * $x
+    };
+}
+
+makro_regeln! größtes {
+    ($x:ausdruck) => { $x };
+    ($x:ausdruck, $($rest:ausdruck),+) => {{
+        sei a = $x;
+        sei b = größtes!($($rest),+);
+        wenn a > b { a } sonst { b }
+    }};
+}
+
+makro_regeln! tabelle {
+    ($($name:bezeichner => $wert:ausdruck),* $(,)?) => {
+        $(
+            zeilenausgabe!("{:<8} {:>6}", quelltext!($name), $wert);
+        )*
+    };
+}
+
+funktion haupt() {
+    zeilenausgabe!("quadrat!(7) = {}", quadrat!(7));
+    zeilenausgabe!("quadrat!(1 + 2) = {}", quadrat!((1 + 2)));
+    zeilenausgabe!("größtes!(3, 9, 4) = {}", größtes!(3, 9, 4));
+    tabelle! {
+        eins => 1,
+        zwei => quadrat!(2),
+        drei => größtes!(1, 3, 2),
+    }
+}

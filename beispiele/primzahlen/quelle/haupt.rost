@@ -1,0 +1,36 @@
+// Das Sieb des Eratosthenes.
+
+funktion sieb(grenze: ngröße) -> Vektor<ngröße> {
+    sei veränderlich prim = vektor![wahr; grenze + 1];
+    prim[0] = falsch;
+    prim[1] = falsch;
+    sei veränderlich i = 2;
+    solange i * i <= grenze {
+        wenn prim[i] {
+            für vielfaches in (i * i..=grenze).schrittweise(i) {
+                prim[vielfaches] = falsch;
+            }
+        }
+        i += 1;
+    }
+    prim.durchlaufen()
+        .nummerieren()
+        .filtern(|&(_, &ist_prim)| ist_prim)
+        .abbilden(|(zahl, _)| zahl)
+        .sammeln()
+}
+
+funktion haupt() {
+    sei primzahlen = sieb(100);
+    zeilenausgabe!("{} Primzahlen bis 100:", primzahlen.länge());
+    für zeile in primzahlen.stücke(10) {
+        sei texte: Vektor<Zeichenkette> = zeile.durchlaufen().abbilden(|p| formatieren!("{p:>3}")).sammeln();
+        zeilenausgabe!("{}", texte.verbinden(""));
+    }
+    sei zwillinge: Vektor<(ngröße, ngröße)> = primzahlen
+        .fenster(2)
+        .filtern(|w| w[1] - w[0] == 2)
+        .abbilden(|w| (w[0], w[1]))
+        .sammeln();
+    zeilenausgabe!("Primzahlzwillinge: {zwillinge:?}");
+}

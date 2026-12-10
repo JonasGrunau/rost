@@ -1,0 +1,61 @@
+// Ein generischer Stapel mit Merkmalsschranken.
+
+benutze standard::formatierung::Anzeige;
+
+#[ableiten(Diagnose, Vorgabe)]
+struktur Stapel<T> {
+    elemente: Vektor<T>,
+}
+
+umsetzung<T> Stapel<T> {
+    funktion neu() -> Selbst {
+        Stapel { elemente: Vektor::neu() }
+    }
+
+    funktion lege(&veränderlich selbst, wert: T) {
+        selbst.elemente.hinzufügen(wert);
+    }
+
+    funktion nimm(&veränderlich selbst) -> Vielleicht<T> {
+        selbst.elemente.entnehmen()
+    }
+
+    funktion oben(&selbst) -> Vielleicht<&T> {
+        selbst.elemente.letztes()
+    }
+
+    funktion ist_leer(&selbst) -> wahrheitswert {
+        selbst.elemente.ist_leer()
+    }
+}
+
+umsetzung<T: Anzeige> Stapel<T> {
+    funktion zeige(&selbst) -> Zeichenkette {
+        sei teile: Vektor<Zeichenkette> = selbst.elemente.durchlaufen().abbilden(|e| e.zu_zeichenkette()).sammeln();
+        formatieren!("[{}]", teile.verbinden(" | "))
+    }
+}
+
+funktion haupt() {
+    sei veränderlich zahlen = Stapel::neu();
+    für i in 1..=4 {
+        zahlen.lege(i * i);
+    }
+    zeilenausgabe!("Stapel: {}", zahlen.zeige());
+    zeilenausgabe!("oben: {:?}", zahlen.oben());
+    zeilenausgabe!("genommen: {:?}", zahlen.nimm());
+    zeilenausgabe!("Stapel: {}", zahlen.zeige());
+
+    sei veränderlich wörter: Stapel<&text> = Stapel::vorgabe();
+    zeilenausgabe!("leer: {}, oben: {:?}", wörter.ist_leer(), wörter.oben());
+    für wort in ["Rust", "ist", "Rost"] {
+        wörter.lege(wort);
+    }
+    // in umgekehrter Reihenfolge wieder herunternehmen
+    sei veränderlich satz = Vektor::neu();
+    solange sei Etwas(wort) = wörter.nimm() {
+        satz.hinzufügen(wort);
+    }
+    zeilenausgabe!("{}", satz.verbinden(" "));
+    zeilenausgabe!("{zahlen:?}");
+}

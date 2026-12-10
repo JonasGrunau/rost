@@ -1,0 +1,9 @@
+Rechteck   Fläche   12.000
+Kreis      Fläche    7.069
+Gesamt: 19.07
+2 × 5 gleich 2 × 5: wahr
+Kreis { radius: 0.5 }
+Rechteck {
+    breite: 2.0,
+    höhe: 5.0,
+}

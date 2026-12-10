@@ -1,0 +1,4 @@
+/// Formatiert eine Fläche mit Einheit.
+öffentlich funktion in_zentimetern(fläche: k64) -> Zeichenkette {
+    formatieren!("{fläche:>7.2} cm²")
+}

@@ -1,0 +1,44 @@
+fehler[E0046]: nicht alle Elemente des Merkmals sind umgesetzt, es fehlt: `name`
+ --> quelle/haupt.rost:3:1
+  |
+2 | merkmal Form { funktion fläche(&selbst) -> k64; funktion name(&selbst) -> Zeichenkette; }
+  |                                                 --------------------------------------- `name` aus dem Merkmal
+3 | umsetzung Form für Punkt { funktion fläche(&selbst) -> k64 { 0.0 } }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^ `name` fehlt in der Umsetzung
+  |
+  = hilfe: setze das fehlende Element um: `funktion name(&selbst) -> Zeichenkette { zu_erledigen!() }`
+fehler[E0063]: Feld `y` fehlt bei der Initialisierung von `Punkt`
+ --> quelle/haupt.rost:5:13
+  |
+5 |     sei p = Punkt { x: 1 };
+  |             ^^^^^ `y` fehlt
+  |
+fehler[E0560]: die Struktur `Punkt` hat kein Feld `z`
+ --> quelle/haupt.rost:6:33
+  |
+6 |     sei q = Punkt { x: 1, y: 2, z: 3 };
+  |                                 ^ `Punkt` hat dieses Feld nicht
+  |
+  = hinweis: alle Felder der Struktur sind bereits zugewiesen
+fehler[E0609]: kein Feld `z` im Typ `Punkt`
+ --> quelle/haupt.rost:7:28
+  |
+7 |     zeilenausgabe!("{}", p.z);
+  |                            ^ unbekanntes Feld
+  |
+  = hilfe: Feld mit ähnlichem Namen vorhanden: `x`
+fehler[E0369]: der Operator `==` ist auf den Typ `Punkt` nicht anwendbar
+ --> quelle/haupt.rost:8:15
+  |
+8 |     sei a = p == q;
+  |             - `Punkt`
+  |               ^^ 
+  |                  - `Punkt`
+  |
+hinweis: für `Punkt` fehlt womöglich eine Umsetzung von `TeilweiseGleichwertig`
+ --> quelle/haupt.rost:1:1
+  |
+1 | struktur Punkt { x: g32, y: g32 }
+  | ^^^^^^^^^^^^^^ muss `TeilweiseGleichwertig` umsetzen
+  |
+  = hilfe: versieh `Punkt` mit `#[ableiten(TeilweiseGleichwertig)]`

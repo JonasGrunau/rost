@@ -1,0 +1,55 @@
+fehler[E0425]: Wert `unbekannt` gibt es in diesem Gültigkeitsbereich nicht
+ --> quelle/haupt.rost:3:13
+  |
+3 |     sei y = unbekannt + 1;
+  |             ^^^^^^^^^ in diesem Gültigkeitsbereich nicht gefunden
+  |
+fehler[E0425]: Typ `UnbekannterTyp` gibt es in diesem Gültigkeitsbereich nicht
+ --> quelle/haupt.rost:8:12
+  |
+8 |     sei p: UnbekannterTyp = 1;
+  |            ^^^^^^^^^^^^^^ in diesem Gültigkeitsbereich nicht gefunden
+  |
+fehler[E0308]: Typen stimmen nicht überein
+ --> quelle/haupt.rost:2:18
+  |
+2 |     sei x: g32 = "hallo";
+  |            --- erwartet wegen dieser Angabe
+  |                  ^^^^^^^ erwartet `g32`, gefunden `&text`
+  |
+fehler[E0308]: Typen stimmen nicht überein
+ --> quelle/haupt.rost:4:27
+  |
+4 |     sei z: Zeichenkette = 5;
+  |            ------------ erwartet wegen dieser Angabe
+  |                           ^ erwartet `Zeichenkette`, gefunden: Ganzzahl
+  |
+  = hilfe: verwende eine Umwandlungsmethode: `.zu_zeichenkette()`
+fehler[E0599]: keine Methode `gibtsnicht` für Struktur `Vektor<g32>` gefunden
+ --> quelle/haupt.rost:6:7
+  |
+6 |     v.gibtsnicht();
+  |       ^^^^^^^^^^ Methode nicht gefunden in `Vektor<g32>`
+  |
+fehler[E0061]: diese Funktion erwartet 1 Argument(e), übergeben wurden 2
+  --> quelle/haupt.rost:7:5
+   |
+ 7 |     f(1, 2);
+   |     ^ 
+   |          - unerwartetes Argument Nr. 2 vom Typ `{Ganzzahl}`
+   |
+hinweis: Funktion ist hier definiert
+  --> quelle/haupt.rost:13:10
+   |
+13 | funktion f(a: g32) -> g32 { a }
+   |          ^ 
+   |
+   = hilfe: entferne das überzählige Argument
+fehler[E0369]: `{Ganzzahl}` kann nicht zu `&text` addiert werden
+ --> quelle/haupt.rost:9:17
+  |
+9 |     sei q = "a" + 1;
+  |             --- `&text`
+  |                 ^ 
+  |                   - `{Ganzzahl}`
+  |

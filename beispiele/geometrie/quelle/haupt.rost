@@ -1,0 +1,21 @@
+// Ein Projekt aus mehreren Dateien: `modul formen;` lädt quelle/formen.rost,
+// dessen Untermodule liegen in quelle/formen/.
+modul formen;
+modul maße;
+
+benutze formen::{Fläche, Kreis, Quadrat};
+
+modul hilfen {
+    öffentlich funktion rahmen(text: &text) -> Zeichenkette {
+        sei linie = "─".wiederholen(text.zeichenfolge().zählen() + 2);
+        formatieren!("┌{linie}┐\n│ {text} │\n└{linie}┘")
+    }
+}
+
+funktion haupt() {
+    zeilenausgabe!("{}", hilfen::rahmen("Geometrie in Rost"));
+    sei formen: [&dynamisch Fläche; 2] = [&Kreis { radius: 2.0 }, &Quadrat { seite: 3.0 }];
+    für f in formen {
+        zeilenausgabe!("{:<8} {}", f.name(), maße::in_zentimetern(f.fläche()));
+    }
+}

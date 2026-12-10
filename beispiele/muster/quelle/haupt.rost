@@ -1,0 +1,62 @@
+// Musterabgleich: Wächter, Bereiche, Bindungen, Ausschnitte und `wenn sei`.
+
+#[ableiten(Diagnose)]
+aufzählung Nachricht {
+    Beenden,
+    Bewegen { x: g32, y: g32 },
+    Schreiben(Zeichenkette),
+    Farbe(n8, n8, n8),
+}
+
+funktion beschreibe(n: &Nachricht) -> Zeichenkette {
+    vergleiche n {
+        Nachricht::Beenden => "beenden".zu_zeichenkette(),
+        Nachricht::Bewegen { x: 0, y: 0 } => "bleibt stehen".zu_zeichenkette(),
+        Nachricht::Bewegen { x, y } wenn x == y => formatieren!("diagonal um {x}"),
+        Nachricht::Bewegen { x, y } => formatieren!("nach ({x}, {y})"),
+        Nachricht::Schreiben(t) wenn t.ist_leer() => "leerer Text".zu_zeichenkette(),
+        Nachricht::Schreiben(t) => formatieren!("Text mit {} Zeichen", t.zeichenfolge().zählen()),
+        Nachricht::Farbe(r, 0, 0) => formatieren!("ein Rot ({r})"),
+        Nachricht::Farbe(r, g, b) => formatieren!("#{r:02x}{g:02x}{b:02x}"),
+    }
+}
+
+funktion note(punkte: n32) -> &'statisch text {
+    vergleiche punkte {
+        90..=100 => "sehr gut",
+        75..=89 => "gut",
+        50..=74 => "bestanden",
+        p @ 0..=49 wenn p % 10 == 0 => "nicht bestanden (glatt)",
+        0..=49 => "nicht bestanden",
+        _ => "ungültig",
+    }
+}
+
+funktion haupt() {
+    sei nachrichten = [
+        Nachricht::Bewegen { x: 0, y: 0 },
+        Nachricht::Bewegen { x: 3, y: 3 },
+        Nachricht::Bewegen { x: 1, y: -2 },
+        Nachricht::Schreiben("Grüße".zu_zeichenkette()),
+        Nachricht::Schreiben(Zeichenkette::neu()),
+        Nachricht::Farbe(200, 0, 0),
+        Nachricht::Farbe(255, 165, 0),
+        Nachricht::Beenden,
+    ];
+    für n in &nachrichten {
+        zeilenausgabe!("{:<32} → {}", formatieren!("{n:?}"), beschreibe(n));
+    }
+
+    für p in [95, 80, 60, 40, 33, 120] {
+        zeilenausgabe!("{p:>3} Punkte: {}", note(p));
+    }
+
+    sei werte = [4, 8, 15, 16, 23, 42];
+    sei [erster, .., letzter] = werte;
+    zeilenausgabe!("erster {erster}, letzter {letzter}");
+    wenn sei [_, zweiter, rest @ ..] = &werte[..] {
+        zeilenausgabe!("zweiter {zweiter}, danach {} weitere", rest.länge());
+    }
+    sei (gerade, ungerade): (Vektor<g32>, Vektor<g32>) = werte.durchlaufen().aufteilen_nach(|&&w| w % 2 == 0);
+    zeilenausgabe!("gerade {gerade:?}, ungerade {ungerade:?}");
+}

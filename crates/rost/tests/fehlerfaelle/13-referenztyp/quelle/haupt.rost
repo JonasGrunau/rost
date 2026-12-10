@@ -1,0 +1,5 @@
+funktion haupt() {
+    sei paare = vektor![(1, wahr), (2, falsch)];
+    sei wahre: Vektor<&(g32, wahrheitswert)> = paare.durchlaufen().filtern(|(_, &w)| w).sammeln();
+    zeilenausgabe!("{wahre:?}");
+}

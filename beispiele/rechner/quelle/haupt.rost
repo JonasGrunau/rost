@@ -1,0 +1,63 @@
+// Ein Ausdrucksbaum mit rekursiver Aufzählung und eigenem Fehlertyp.
+
+#[ableiten(Diagnose)]
+aufzählung Ausdruck {
+    Zahl(k64),
+    Plus(Schachtel<Ausdruck>, Schachtel<Ausdruck>),
+    Mal(Schachtel<Ausdruck>, Schachtel<Ausdruck>),
+    Geteilt(Schachtel<Ausdruck>, Schachtel<Ausdruck>),
+}
+
+benutze Ausdruck::*;
+
+#[ableiten(Diagnose, TeilweiseGleichwertig)]
+aufzählung Rechenfehler {
+    DurchNull,
+}
+
+umsetzung Ausdruck {
+    funktion auswerten(&selbst) -> Ergebnis<k64, Rechenfehler> {
+        Gut(vergleiche selbst {
+            Zahl(z) => *z,
+            Plus(a, b) => a.auswerten()? + b.auswerten()?,
+            Mal(a, b) => a.auswerten()? * b.auswerten()?,
+            Geteilt(a, b) => {
+                sei teiler = b.auswerten()?;
+                wenn teiler == 0.0 {
+                    zurück Fehler(Rechenfehler::DurchNull);
+                }
+                a.auswerten()? / teiler
+            }
+        })
+    }
+}
+
+umsetzung standard::formatierung::Anzeige für Ausdruck {
+    funktion formatierung(&selbst, f: &veränderlich standard::formatierung::Formatierer) -> standard::formatierung::Ergebnis {
+        vergleiche selbst {
+            Zahl(z) => schreiben!(f, "{z}"),
+            Plus(a, b) => schreiben!(f, "({a} + {b})"),
+            Mal(a, b) => schreiben!(f, "{a} · {b}"),
+            Geteilt(a, b) => schreiben!(f, "{a} / {b}"),
+        }
+    }
+}
+
+funktion zahl(z: k64) -> Schachtel<Ausdruck> {
+    Schachtel::neu(Zahl(z))
+}
+
+funktion haupt() {
+    sei ausdrücke = [
+        Mal(Schachtel::neu(Plus(zahl(2.0), zahl(3.0))), zahl(4.0)),
+        Geteilt(zahl(1.0), Schachtel::neu(Plus(zahl(1.0), zahl(-1.0)))),
+        Geteilt(zahl(7.0), zahl(2.0)),
+    ];
+    für a in &ausdrücke {
+        vergleiche a.auswerten() {
+            Gut(wert) => zeilenausgabe!("{a} = {wert}"),
+            Fehler(e) => zeilenausgabe!("{a} geht nicht: {e:?}"),
+        }
+    }
+    zeilenausgabe!("{:?}", ausdrücke[2]);
+}

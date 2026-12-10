@@ -1,0 +1,25 @@
+// Zählt Wörter mit einer Streutabelle.
+benutze standard::sammlungen::Streutabelle;
+
+konstante TEXT: &text = "der Hund und die Katze und der Vogel
+die Katze schläft und der Hund bellt";
+
+funktion haupt() {
+    sei veränderlich zähler: Streutabelle<&text, ngröße> = Streutabelle::neu();
+    für wort in TEXT.an_leerraum_aufteilen() {
+        *zähler.eintrag(wort).oder_einfügen(0) += 1;
+    }
+    sei hat_hund = zähler.enthält_schlüssel("Hund");
+
+    // erst alphabetisch, dann stabil nach Häufigkeit absteigend
+    sei veränderlich liste: Vektor<(&text, ngröße)> = zähler.in_durchlauf().sammeln();
+    liste.sortieren();
+    liste.sortieren_nach(|a, b| b.1.vergleich(&a.1));
+
+    für (wort, anzahl) in &liste {
+        zeilenausgabe!("{wort:>8}: {}", "*".wiederholen(*anzahl));
+    }
+    sei einmalig = liste.durchlaufen().filtern(|(_, n)| *n == 1).zählen();
+    zeilenausgabe!("{} verschiedene Wörter, {einmalig} davon nur einmal", liste.länge());
+    zeilenausgabe!("enthält „Hund“: {hat_hund}");
+}

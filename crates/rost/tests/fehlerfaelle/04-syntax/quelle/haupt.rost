@@ -1,0 +1,4 @@
+funktion haupt() {
+    sei x = 5
+    sei y = 6;
+}

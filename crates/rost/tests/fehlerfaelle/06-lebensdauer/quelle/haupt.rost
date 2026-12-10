@@ -1,0 +1,19 @@
+funktion verbrauche(_s: Zeichenkette) {}
+funktion haupt() {
+    sei r;
+    {
+        sei x = 5;
+        r = &x;
+    }
+    zeilenausgabe!("{}", r);
+    sei v = vektor![Zeichenkette::neu()];
+    sei s = v[0];
+    sei veränderlich w: Vektor<&Zeichenkette> = Vektor::neu();
+    w.hinzufügen(&Zeichenkette::von("x"));
+    zeilenausgabe!("{:?}", w);
+    sei a = Zeichenkette::von("a");
+    sei b = &a;
+    verbrauche(a);
+    zeilenausgabe!("{}{}", b, s);
+}
+funktion gib() -> &'statisch text { sei s = Zeichenkette::neu(); &s }

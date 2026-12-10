@@ -1,0 +1,9 @@
+aufzählung Farbe { Rot, Grün, Blau }
+funktion name(f: Farbe) -> &'statisch text {
+    vergleiche f { Farbe::Rot => "rot", Farbe::Grün => "grün" }
+}
+funktion haupt() {
+    sei x: Vielleicht<g32> = Etwas(3);
+    sei Etwas(y) = x;
+    zeilenausgabe!("{} {}", name(Farbe::Blau), y);
+}

@@ -1,0 +1,13 @@
+// Ein absichtlicher Absturz: die Meldung zeigt Datei und Zeile in Rost.
+funktion teile(a: g32, b: g32) -> g32 {
+    behaupten!(b != 0, "Teiler darf nicht null sein (a = {a})");
+    a / b
+}
+
+funktion haupt() {
+    zeilenausgabe!("10 / 2 = {}", teile(10, 2));
+    sei werte = vektor![3, 1, 4];
+    zeilenausgabe!("drittes Element: {}", werte[2]);
+    zeilenausgabe!("Jetzt kommt ein Absturz …");
+    zeilenausgabe!("{}", teile(1, 0));
+}

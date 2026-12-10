@@ -1,0 +1,13 @@
+fehler: in einem implizit ausleihenden Muster kann nicht ausdrücklich dereferenziert werden
+ --> quelle/haupt.rost:3:80
+  |
+3 |     sei zahlen: Vektor<ngröße> = prim.durchlaufen().nummerieren().filtern(|(_, &p)| p).abbilden(|(z, _)| z).sammeln();
+  |                                                                                ^ Referenzmuster sind nicht erlaubt, während implizit ausgeliehen wird
+  |
+hinweis: ein Muster ohne Referenz auf einem Referenztyp leiht den Inhalt implizit aus
+ --> quelle/haupt.rost:3:76
+  |
+3 |     sei zahlen: Vektor<ngröße> = prim.durchlaufen().nummerieren().filtern(|(_, &p)| p).abbilden(|(z, _)| z).sammeln();
+  |                                                                            ^^^^^^^ dieses Muster ohne Referenz passt auf den Referenztyp `&_`
+  |
+  = hilfe: vergleiche die Referenz mit einem Referenzmuster, dann wird nicht implizit ausgeliehen: `&`

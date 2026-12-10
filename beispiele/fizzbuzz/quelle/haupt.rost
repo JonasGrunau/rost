@@ -1,0 +1,12 @@
+// Zählt von 1 bis 15: Vielfache von 3 heißen „Fizz“, von 5 „Buzz“, von beiden „FizzBuzz“.
+funktion haupt() {
+    für zahl in 1..=15 {
+        sei text = vergleiche (zahl % 3, zahl % 5) {
+            (0, 0) => "FizzBuzz".zu_zeichenkette(),
+            (0, _) => "Fizz".zu_zeichenkette(),
+            (_, 0) => "Buzz".zu_zeichenkette(),
+            _ => zahl.zu_zeichenkette(),
+        };
+        zeilenausgabe!("{text}");
+    }
+}

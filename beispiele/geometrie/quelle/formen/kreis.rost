@@ -1,0 +1,14 @@
+benutze über::Fläche;
+
+öffentlich struktur Kreis {
+    öffentlich radius: k64,
+}
+
+umsetzung Fläche für Kreis {
+    funktion fläche(&selbst) -> k64 {
+        standard::k64::konstanten::PI * selbst.radius * selbst.radius
+    }
+    funktion name(&selbst) -> &'statisch text {
+        "Kreis"
+    }
+}

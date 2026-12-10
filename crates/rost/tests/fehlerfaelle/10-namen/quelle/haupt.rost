@@ -1,0 +1,8 @@
+modul innen { funktion geheim() {} öffentlich struktur S { feld: g32 } }
+funktion haupt() {
+    sei n: g32 = "5".zerlegen()?;
+    innen::geheim();
+    sei s = innen::S { feld: 1 };
+    sei z: Unbekannt = 1;
+    sei m = sammlungen::Streutabelle::neu();
+}

@@ -1,0 +1,18 @@
+funktion verbrauche(s: Zeichenkette) {}
+funktion haupt() {
+    sei s = Zeichenkette::von("x");
+    verbrauche(s);
+    zeilenausgabe!("{}", s);
+    sei x = 5;
+    x = 6;
+    sei veränderlich v = vektor![1];
+    sei a = &veränderlich v;
+    sei b = &veränderlich v;
+    a.hinzufügen(1); b.hinzufügen(2);
+    sei r = &v;
+    v.hinzufügen(3);
+    zeilenausgabe!("{:?}", r);
+    sei u = vektor![1];
+    u.hinzufügen(2);
+}
+funktion längste(a: &text, b: &text) -> &text { a }

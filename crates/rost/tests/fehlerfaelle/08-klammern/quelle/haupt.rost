@@ -1,0 +1,4 @@
+funktion haupt() {
+    sei x = (1 + 2;
+    zeilenausgabe!("{}", x);
+}

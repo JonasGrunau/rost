@@ -1,0 +1,8 @@
+10 / 2 = 5
+drittes Element: 4
+Jetzt kommt ein Absturz …
+--- Fehlerausgabe ---
+
+Absturz in Faden 'haupt' bei quelle/haupt.rost:3:
+Teiler darf nicht null sein (a = 1)
+--- Ausgangscode: 101 ---

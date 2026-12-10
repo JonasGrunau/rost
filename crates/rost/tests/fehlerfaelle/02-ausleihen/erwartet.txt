@@ -1,0 +1,87 @@
+fehler[E0106]: die Angabe einer Lebensdauer fehlt
+  --> quelle/haupt.rost:18:41
+   |
+18 | funktion längste(a: &text, b: &text) -> &text { a }
+   |                     ----- 
+   |                               ----- 
+   |                                         ^ benannter Lebensdauer-Parameter erwartet
+   |
+   = hilfe: der Rückgabetyp dieser Funktion enthält einen ausgeliehenen Wert, aber die Signatur sagt nicht, ob er von `a` oder `b` ausgeliehen ist
+   = hilfe: führe einen benannten Lebensdauer-Parameter ein: `<'a>`, `'a`
+warnung[unbenutzte_variablen]: unbenutzte Variable: `s`
+ --> quelle/haupt.rost:1:21
+  |
+1 | funktion verbrauche(s: Zeichenkette) {}
+  |                     ^ 
+  |
+  = hinweis: `#[warne(unbenutzte_variablen)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv
+  = hilfe: falls das Absicht ist, stelle einen Unterstrich voran: `_s`
+fehler[E0382]: Ausleihe eines verschobenen Werts: `s`
+ --> quelle/haupt.rost:5:26
+  |
+3 |     sei s = Zeichenkette::von("x");
+  |         - verschoben, weil `s` den Typ `Zeichenkette` hat, der `Kopierbar` nicht umsetzt
+4 |     verbrauche(s);
+  |                - der Wert wurde hier verschoben
+5 |     zeilenausgabe!("{}", s);
+  |                          ^ der Wert wird hier nach dem Verschieben ausgeliehen
+  |
+hinweis: lass Funktion `verbrauche` den Wert ausleihen, wenn sie ihn nicht besitzen muss
+ --> quelle/haupt.rost:1:24
+  |
+1 | funktion verbrauche(s: Zeichenkette) {}
+  |          ---------- in dieser Funktion
+  |                        ^^^^^^^^^^^^ dieser Parameter übernimmt den Wert
+  |
+  = hilfe: klone den Wert, wenn die Kosten vertretbar sind: `.klonen()`
+fehler[E0384]: der unveränderlichen Variable `x` kann nicht zweimal zugewiesen werden
+ --> quelle/haupt.rost:7:5
+  |
+6 |     sei x = 5;
+  |         - erste Zuweisung an `x`
+7 |     x = 6;
+  |     ^^^^^ der unveränderlichen Variable kann nicht zweimal zugewiesen werden
+  |
+  = hilfe: mach diese Bindung veränderlich: `veränderlich`
+fehler[E0499]: `v` kann nicht mehrmals gleichzeitig veränderlich ausgeliehen werden
+  --> quelle/haupt.rost:10:13
+   |
+ 9 |     sei a = &veränderlich v;
+   |             --------------- hier wird zum ersten Mal veränderlich ausgeliehen
+10 |     sei b = &veränderlich v;
+   |             ^^^^^^^^^^^^^^^ hier wird zum zweiten Mal veränderlich ausgeliehen
+11 |     a.hinzufügen(1); b.hinzufügen(2);
+   |     - die erste Ausleihe wird später hier benutzt
+   |
+fehler[E0502]: `v` kann nicht veränderlich ausgeliehen werden, weil es auch unveränderlich ausgeliehen ist
+  --> quelle/haupt.rost:13:5
+   |
+12 |     sei r = &v;
+   |             -- hier wird unveränderlich ausgeliehen
+13 |     v.hinzufügen(3);
+   |     ^^^^^^^^^^^^^^^ hier wird veränderlich ausgeliehen
+14 |     zeilenausgabe!("{:?}", r);
+   |                            - die unveränderliche Ausleihe wird später hier benutzt
+   |
+fehler[E0596]: `u` kann nicht veränderlich ausgeliehen werden, da es nicht als veränderlich deklariert ist
+  --> quelle/haupt.rost:16:5
+   |
+16 |     u.hinzufügen(2);
+   |     ^ kann nicht veränderlich ausgeliehen werden
+   |
+   = hilfe: mach dies veränderlich: `veränderlich`
+warnung[unbenutzte_variablen]: der Variable `x` wird zugewiesen, sie wird aber nie benutzt
+ --> quelle/haupt.rost:6:9
+  |
+6 |     sei x = 5;
+  |         ^ 
+  |
+  = hinweis: verwende stattdessen `_x`
+warnung[unbenutzte_zuweisungen]: der Wert, der `x` zugewiesen wird, wird nie gelesen
+ --> quelle/haupt.rost:7:5
+  |
+7 |     x = 6;
+  |     ^^^^^ 
+  |
+  = hilfe: vielleicht wird er vor dem Lesen überschrieben?
+  = hinweis: `#[warne(unbenutzte_zuweisungen)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv

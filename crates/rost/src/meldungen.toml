@@ -1,0 +1,1312 @@
+# Deutsche Vorlagen für Compilermeldungen.
+#
+# `muster` ist ein regulärer Ausdruck auf den ganzen englischen Text, `text`
+# die deutsche Vorlage mit $1, $2 … für die Fanggruppen. Code in Backticks wird
+# automatisch ins Rost-Deutsch zurückübersetzt (`let` → `sei`), Fachwörter in
+# den Fanggruppen über die Prosa-Tabelle in diagnose.rs (struct → Struktur).
+# Reihenfolge zählt: die erste passende Vorlage gewinnt.
+# Unübersetzte Texte landen in ziel/unuebersetzt.log eines Projekts.
+
+# ---------------------------------------------------------------- Typen
+
+[[meldung]]
+muster = '''mismatched types'''
+text = '''Typen stimmen nicht überein'''
+
+[[meldung]]
+muster = '''expected `([^`]*)`, found `([^`]*)`'''
+text = '''erwartet `$1`, gefunden `$2`'''
+
+[[meldung]]
+muster = '''expected `([^`]*)` because of return type'''
+text = '''erwartet `$1` wegen des Rückgabetyps'''
+
+[[meldung]]
+muster = '''expected an array with a size of (\d+), found one with a size of (\d+)'''
+text = '''erwartet eine Reihung der Länge $1, gefunden eine der Länge $2'''
+
+[[meldung]]
+muster = '''consider specifying the actual array length'''
+text = '''gib die tatsächliche Länge der Reihung an'''
+
+[[meldung]]
+muster = '''expected (.+?) `([^`]*)`, found (.+?) `([^`]*)`'''
+text = '''erwartet $1 `$2`, gefunden $3 `$4`'''
+
+[[meldung]]
+muster = '''expected `([^`]*)`, found (?:keyword|reserved keyword) `([^`]*)`'''
+text = '''erwartet `$1`, gefunden Schlüsselwort `$2`'''
+
+[[meldung]]
+muster = '''expected `([^`]*)`, found (.+)'''
+text = '''erwartet `$1`, gefunden: $2'''
+
+[[meldung]]
+muster = '''expected (.+?), found `([^`]*)`'''
+text = '''erwartet $1, gefunden `$2`'''
+
+[[meldung]]
+muster = '''expected (.+?) `([^`]*)`\s*\n\s*found (.+?) `([^`]*)`'''
+text = '''erwartet: $1 `$2`
+gefunden: $3 `$4`'''
+
+[[meldung]]
+muster = '''expected (.+?), found (.+)'''
+text = '''erwartet $1, gefunden $2'''
+
+[[meldung]]
+muster = '''expected due to this'''
+text = '''erwartet wegen dieser Angabe'''
+
+[[meldung]]
+muster = '''expected due to the type of this binding'''
+text = '''erwartet wegen des Typs dieser Bindung'''
+
+[[meldung]]
+muster = '''expected because of this'''
+text = '''erwartet wegen dieser Stelle'''
+
+[[meldung]]
+muster = '''this expression has type `([^`]*)`'''
+text = '''dieser Ausdruck hat den Typ `$1`'''
+
+[[meldung]]
+muster = '''this is found to be of type `([^`]*)`'''
+text = '''dies hat den Typ `$1`'''
+
+[[meldung]]
+muster = '''expected this to be `([^`]*)`'''
+text = '''erwartet, dass dies `$1` ist'''
+
+[[meldung]]
+muster = '''types differ in mutability'''
+text = '''die Typen unterscheiden sich in der Veränderlichkeit'''
+
+[[meldung]]
+muster = '''`if` and `else` have incompatible types'''
+text = '''`if` und `else` haben unverträgliche Typen'''
+
+[[meldung]]
+muster = '''`match` arms have incompatible types'''
+text = '''die Zweige von `match` haben unverträgliche Typen'''
+
+[[meldung]]
+muster = '''`if` may be missing an `else` clause'''
+text = '''bei `if` fehlt womöglich ein `else`-Zweig'''
+
+[[meldung]]
+muster = '''implicitly returns `\(\)` as its body has no tail or `return` expression'''
+text = '''gibt implizit `()` zurück, da der Rumpf keinen Schlussausdruck und kein `return` hat'''
+
+[[meldung]]
+muster = '''remove this semicolon to return this value'''
+text = '''entferne dieses Semikolon, um diesen Wert zurückzugeben'''
+
+[[meldung]]
+muster = '''consider removing this semicolon'''
+text = '''entferne dieses Semikolon'''
+
+[[meldung]]
+muster = '''consider removing `([^`]*)` from the pattern'''
+text = '''entferne `$1` aus dem Muster'''
+
+[[meldung]]
+muster = '''consider removing the borrow'''
+text = '''entferne die Ausleihe'''
+
+[[meldung]]
+muster = '''consider dereferencing the borrow'''
+text = '''dereferenziere die Ausleihe'''
+
+[[meldung]]
+muster = '''consider borrowing here'''
+text = '''leihe hier aus'''
+
+[[meldung]]
+muster = '''try using a conversion method(?:: `([^`]*)`)?'''
+text = '''verwende eine Umwandlungsmethode'''
+
+[[meldung]]
+muster = '''consider using `([^`]*)` to unwrap the `([^`]*)` value, panicking if the value is an? `([^`]*)`'''
+text = '''verwende `$1`, um den `$2`-Wert auszupacken (Absturz, falls er `$3` ist)'''
+
+[[meldung]]
+muster = '''here the type of `([^`]*)` is inferred to be `([^`]*)`'''
+text = '''hier wird der Typ von `$1` als `$2` abgeleitet'''
+
+[[meldung]]
+muster = '''type annotations needed(?: for `([^`]*)`)?'''
+text = '''Typangabe nötig'''
+
+[[meldung]]
+muster = '''cannot infer type'''
+text = '''Typ nicht ableitbar'''
+
+[[meldung]]
+muster = '''cannot infer type of the type parameter `([^`]*)` declared on the (.+?) `([^`]*)`'''
+text = '''Typ des Typparameters `$1` von $2 `$3` nicht ableitbar'''
+
+[[meldung]]
+muster = '''consider giving `([^`]*)` an explicit type(?:, where .*)?'''
+text = '''gib `$1` einen ausdrücklichen Typ'''
+
+[[meldung]]
+muster = '''consider specifying the generic arguments?'''
+text = '''gib die generischen Argumente an'''
+
+[[meldung]]
+muster = '''(\{integer\}|\{float\}|&[^ ]*|[A-Z][A-Za-z0-9_]*(?:::[A-Za-z0-9_]+)*(?:<.*>)?|[a-z_:]+<.*>|[iuf](?:8|16|32|64|128|size)|bool|char|str|\(.*\)|\[.*\])'''
+text = '''`$1`'''
+
+# ---------------------------------------------------------------- Argumente
+
+[[meldung]]
+muster = '''arguments to this (function|method) are incorrect'''
+text = '''die Argumente dieser $1 sind falsch'''
+
+[[meldung]]
+muster = '''this (function|method) takes (\d+) arguments? but (\d+) arguments? (?:was|were) supplied'''
+text = '''diese $1 erwartet $2 Argument(e), übergeben wurden $3'''
+
+[[meldung]]
+muster = '''this (.+?) takes (\d+) generic arguments? but (\d+) generic arguments? (?:was|were) supplied'''
+text = '''$1 nimmt $2 generische(s) Argument(e), übergeben wurden $3'''
+
+[[meldung]]
+muster = '''unexpected argument #(\d+) of type `([^`]*)`'''
+text = '''unerwartetes Argument Nr. $1 vom Typ `$2`'''
+
+[[meldung]]
+muster = '''unexpected argument #(\d+)'''
+text = '''unerwartetes Argument Nr. $1'''
+
+[[meldung]]
+muster = '''argument #(\d+) of type `([^`]*)` is missing'''
+text = '''Argument Nr. $1 vom Typ `$2` fehlt'''
+
+[[meldung]]
+muster = '''an argument of type `([^`]*)` is missing'''
+text = '''ein Argument vom Typ `$1` fehlt'''
+
+[[meldung]]
+muster = '''remove the extra argument'''
+text = '''entferne das überzählige Argument'''
+
+[[meldung]]
+muster = '''remove the extra arguments'''
+text = '''entferne die überzähligen Argumente'''
+
+[[meldung]]
+muster = '''provide the arguments?'''
+text = '''gib die Argumente an'''
+
+[[meldung]]
+muster = '''(function|method|associated function) defined here'''
+text = '''$1 ist hier definiert'''
+
+[[meldung]]
+muster = '''`([^`]*)` defined here'''
+text = '''`$1` ist hier definiert'''
+
+# ---------------------------------------------------------------- Namen
+
+[[meldung]]
+muster = '''cannot find (.+?) `([^`]*)` in this scope'''
+text = '''$1 `$2` gibt es in diesem Gültigkeitsbereich nicht'''
+
+[[meldung]]
+muster = '''cannot find (.+?) `([^`]*)` in (.+?) `([^`]*)`'''
+text = '''$1 `$2` gibt es nicht in $3 `$4`'''
+
+[[meldung]]
+muster = '''not found in this scope'''
+text = '''in diesem Gültigkeitsbereich nicht gefunden'''
+
+[[meldung]]
+muster = '''not found in `([^`]*)`'''
+text = '''nicht gefunden in `$1`'''
+
+[[meldung]]
+muster = '''failed to resolve: use of undeclared type `([^`]*)`'''
+text = '''Pfad nicht auflösbar: unbekannter Typ `$1`'''
+
+[[meldung]]
+muster = '''failed to resolve: use of undeclared crate or module `([^`]*)`'''
+text = '''Pfad nicht auflösbar: unbekannte Kiste oder unbekanntes Modul `$1`'''
+
+[[meldung]]
+muster = '''failed to resolve: could not find `([^`]*)` in `([^`]*)`'''
+text = '''Pfad nicht auflösbar: `$1` gibt es nicht in `$2`'''
+
+[[meldung]]
+muster = '''failed to resolve: use of unresolved module or unlinked crate `([^`]*)`'''
+text = '''Pfad nicht auflösbar: unbekanntes Modul oder unbekannte Kiste `$1`'''
+
+[[meldung]]
+muster = '''use of unresolved module or unlinked crate `([^`]*)`'''
+text = '''unbekanntes Modul oder unbekannte Kiste `$1`'''
+
+[[meldung]]
+muster = '''if you import `([^`]*)`, refer to it directly'''
+text = '''wenn du `$1` importierst, verwende es direkt'''
+
+[[meldung]]
+muster = '''use of undeclared type `([^`]*)`'''
+text = '''unbekannter Typ `$1`'''
+
+[[meldung]]
+muster = '''use of undeclared crate or module `([^`]*)`'''
+text = '''unbekannte Kiste oder unbekanntes Modul `$1`'''
+
+[[meldung]]
+muster = '''could not find `([^`]*)` in `([^`]*)`'''
+text = '''`$1` gibt es nicht in `$2`'''
+
+[[meldung]]
+muster = '''unresolved imports? (.+)'''
+text = '''Import nicht auflösbar: $1'''
+
+[[meldung]]
+muster = '''no `([^`]*)` in `([^`]*)`'''
+text = '''`$1` gibt es nicht in `$2`'''
+
+[[meldung]]
+muster = '''no `([^`]*)` in the root'''
+text = '''`$1` gibt es nicht in der Wurzel'''
+
+[[meldung]]
+muster = '''consider importing (?:this|one of these) (.+?)(?: instead)?'''
+text = '''möglicher Import'''
+
+[[meldung]]
+muster = '''an? (.+?) with a similar name exists'''
+text = '''$1 mit ähnlichem Namen vorhanden'''
+
+[[meldung]]
+muster = '''there is an? (.+?) `([^`]*)` with a similar name'''
+text = '''$1 `$2` mit ähnlichem Namen vorhanden'''
+
+[[meldung]]
+muster = '''similarly named (.+?) `([^`]*)` defined here'''
+text = '''ähnlich benannt: $1 `$2`, hier definiert'''
+
+[[meldung]]
+muster = '''the name `([^`]*)` is defined multiple times'''
+text = '''der Name `$1` ist mehrfach definiert'''
+
+[[meldung]]
+muster = '''`([^`]*)` must be defined only once in the .+'''
+text = '''`$1` darf hier nur einmal definiert werden'''
+
+[[meldung]]
+muster = '''previous definition of the (.+?) `([^`]*)` here'''
+text = '''vorherige Definition von $1 `$2` hier'''
+
+[[meldung]]
+muster = '''`([^`]*)` redefined here'''
+text = '''`$1` wird hier erneut definiert'''
+
+[[meldung]]
+muster = '''field `([^`]*)` of struct `([^`]*)` is private'''
+text = '''Feld `$1` der Struktur `$2` ist privat'''
+
+[[meldung]]
+muster = '''(.+?) `([^`]*)` is private'''
+text = '''$1 `$2` ist privat'''
+
+[[meldung]]
+muster = '''private (.+)'''
+text = '''$1 ist privat'''
+
+[[meldung]]
+muster = '''the (.+?) `([^`]*)` is defined here'''
+text = '''$1 `$2` ist hier definiert'''
+
+# ---------------------------------------------------------------- Methoden und Felder
+
+[[meldung]]
+muster = '''no method named `([^`]*)` found for (.+?) `([^`]*)` in the current scope'''
+text = '''keine Methode `$1` für $2 `$3` gefunden'''
+
+[[meldung]]
+muster = '''method not found in `([^`]*)`'''
+text = '''Methode nicht gefunden in `$1`'''
+
+[[meldung]]
+muster = '''no function or associated item named `([^`]*)` found for (.+?) `([^`]*)` in the current scope'''
+text = '''keine Funktion und kein zugehöriges Element `$1` für $2 `$3` gefunden'''
+
+[[meldung]]
+muster = '''function or associated item not found in `([^`]*)`'''
+text = '''Funktion oder zugehöriges Element nicht gefunden in `$1`'''
+
+[[meldung]]
+muster = '''there is a method `([^`]*)` with a similar name(?:, but with different arguments)?'''
+text = '''es gibt eine Methode `$1` mit ähnlichem Namen'''
+
+[[meldung]]
+muster = '''no field `([^`]*)` on type `([^`]*)`'''
+text = '''kein Feld `$1` im Typ `$2`'''
+
+[[meldung]]
+muster = '''unknown field'''
+text = '''unbekanntes Feld'''
+
+[[meldung]]
+muster = '''available fields are: (.*)'''
+text = '''verfügbare Felder: $1'''
+
+[[meldung]]
+muster = '''struct `([^`]*)` has no field named `([^`]*)`'''
+text = '''die Struktur `$1` hat kein Feld `$2`'''
+
+[[meldung]]
+muster = '''`([^`]*)` does not have this field'''
+text = '''`$1` hat dieses Feld nicht'''
+
+[[meldung]]
+muster = '''missing field `([^`]*)` in initializer of `([^`]*)`'''
+text = '''Feld `$1` fehlt bei der Initialisierung von `$2`'''
+
+[[meldung]]
+muster = '''missing fields (.+) in initializer of `([^`]*)`'''
+text = '''Felder $1 fehlen bei der Initialisierung von `$2`'''
+
+[[meldung]]
+muster = '''`([^`]*)` is a primitive type and therefore doesn't have fields'''
+text = '''`$1` ist ein primitiver Typ und hat daher keine Felder'''
+
+[[meldung]]
+muster = '''the method `([^`]*)` exists for (.+?) `([^`]*)`, but its trait bounds were not satisfied'''
+text = '''die Methode `$1` gibt es für $2 `$3`, aber ihre Merkmalsschranken sind nicht erfüllt'''
+
+[[meldung]]
+muster = '''method cannot be called on `([^`]*)` due to unsatisfied trait bounds'''
+text = '''die Methode kann wegen unerfüllter Merkmalsschranken nicht auf `$1` aufgerufen werden'''
+
+[[meldung]]
+muster = '''the following trait bounds were not satisfied:\n(.*)'''
+text = '''diese Merkmalsschranken sind nicht erfüllt:
+$1'''
+
+[[meldung]]
+muster = '''items from traits can only be used if the trait is implemented and in scope'''
+text = '''Elemente eines Merkmals sind nur nutzbar, wenn das Merkmal umgesetzt und sichtbar ist'''
+
+[[meldung]]
+muster = '''not all trait items implemented, missing: (.+)'''
+text = '''nicht alle Elemente des Merkmals sind umgesetzt, es fehlt: $1'''
+
+[[meldung]]
+muster = '''missing `([^`]*)` in implementation'''
+text = '''`$1` fehlt in der Umsetzung'''
+
+[[meldung]]
+muster = '''implement the missing items?: (.+)'''
+text = '''setze das fehlende Element um: $1'''
+
+[[meldung]]
+muster = '''must implement `([^`]*)`'''
+text = '''muss `$1` umsetzen'''
+
+[[meldung]]
+muster = '''all struct fields are already assigned'''
+text = '''alle Felder der Struktur sind bereits zugewiesen'''
+
+[[meldung]]
+muster = '''`([^`]*)` from trait'''
+text = '''`$1` aus dem Merkmal'''
+
+[[meldung]]
+muster = '''method `([^`]*)` is not a member of trait `([^`]*)`'''
+text = '''die Methode `$1` gehört nicht zum Merkmal `$2`'''
+
+[[meldung]]
+muster = '''not a member of trait `([^`]*)`'''
+text = '''kein Element des Merkmals `$1`'''
+
+# ---------------------------------------------------------------- Merkmale und Operatoren
+
+[[meldung]]
+muster = '''cannot add `([^`]*)` to `([^`]*)`'''
+text = '''`$1` kann nicht zu `$2` addiert werden'''
+
+[[meldung]]
+muster = '''cannot subtract `([^`]*)` from `([^`]*)`'''
+text = '''`$1` kann nicht von `$2` subtrahiert werden'''
+
+[[meldung]]
+muster = '''cannot multiply `([^`]*)` by `([^`]*)`'''
+text = '''`$1` kann nicht mit `$2` multipliziert werden'''
+
+[[meldung]]
+muster = '''cannot divide `([^`]*)` by `([^`]*)`'''
+text = '''`$1` kann nicht durch `$2` geteilt werden'''
+
+[[meldung]]
+muster = '''cannot calculate the remainder of `([^`]*)` divided by `([^`]*)`'''
+text = '''der Rest von `$1` geteilt durch `$2` lässt sich nicht berechnen'''
+
+[[meldung]]
+muster = '''cannot add-assign `([^`]*)` to `([^`]*)`'''
+text = '''`$1` kann nicht zu `$2` hinzuaddiert werden'''
+
+[[meldung]]
+muster = '''can't compare `([^`]*)` with `([^`]*)`'''
+text = '''`$1` kann nicht mit `$2` verglichen werden'''
+
+[[meldung]]
+muster = '''binary operation `([^`]*)` cannot be applied to type `([^`]*)`'''
+text = '''der Operator `$1` ist auf den Typ `$2` nicht anwendbar'''
+
+[[meldung]]
+muster = '''cannot apply unary operator `([^`]*)` to type `([^`]*)`'''
+text = '''der Operator `$1` ist auf den Typ `$2` nicht anwendbar'''
+
+[[meldung]]
+muster = '''no implementation for `([^`]*)`'''
+text = '''keine Umsetzung für `$1`'''
+
+[[meldung]]
+muster = '''an implementation of `([^`]*)` might be missing for `([^`]*)`'''
+text = '''für `$2` fehlt womöglich eine Umsetzung von `$1`'''
+
+[[meldung]]
+muster = '''the trait bound `([^`]*)` is not satisfied'''
+text = '''die Merkmalsschranke `$1` ist nicht erfüllt'''
+
+[[meldung]]
+muster = '''the trait `([^`]*)` is not implemented for `([^`]*)`'''
+text = '''das Merkmal `$1` ist für `$2` nicht umgesetzt'''
+
+[[meldung]]
+muster = '''the trait `([^`]*)` is implemented for `([^`]*)`, but not for `([^`]*)`'''
+text = '''das Merkmal `$1` ist für `$2` umgesetzt, aber nicht für `$3`'''
+
+[[meldung]]
+muster = '''`([^`]*)` doesn't implement `([^`]*)`'''
+text = '''`$1` setzt `$2` nicht um'''
+
+[[meldung]]
+muster = '''`([^`]*)` cannot be formatted with the default formatter'''
+text = '''`$1` kann nicht mit `{}` ausgegeben werden'''
+
+[[meldung]]
+muster = '''`([^`]*)` cannot be formatted using `\{:\?\}`(?: because it doesn't implement `Debug`)?'''
+text = '''`$1` kann nicht mit `{:?}` ausgegeben werden'''
+
+[[meldung]]
+muster = '''in format strings you may be able to use `\{:\?\}` \(or `\{:#\?\}` for pretty-print\) instead'''
+text = '''in Formatzeichenketten geht stattdessen vielleicht `{:?}` (oder `{:#?}` für eingerückte Ausgabe)'''
+
+[[meldung]]
+muster = '''required by this formatting parameter'''
+text = '''benötigt von diesem Platzhalter'''
+
+[[meldung]]
+muster = '''required by (?:a|this) bound in `([^`]*)`'''
+text = '''benötigt von einer Schranke in `$1`'''
+
+[[meldung]]
+muster = '''required by an implicit `Sized` bound in `([^`]*)`'''
+text = '''benötigt von der impliziten `Sized`-Schranke in `$1`'''
+
+[[meldung]]
+muster = '''required for `([^`]*)` to implement `([^`]*)`'''
+text = '''benötigt, damit `$1` das Merkmal `$2` umsetzt'''
+
+[[meldung]]
+muster = '''the trait `([^`]*)` is conditionally implemented for `([^`]*)`'''
+text = '''das Merkmal `$1` ist für `$2` nur unter Bedingungen umgesetzt'''
+
+[[meldung]]
+muster = '''consider annotating `([^`]*)` with `([^`]*)`'''
+text = '''versieh `$1` mit `$2`'''
+
+[[meldung]]
+muster = '''the following other types implement trait `([^`]*)`:.*'''
+text = '''das Merkmal `$1` wird von anderen Typen umgesetzt'''
+
+[[meldung]]
+muster = '''consider restricting type parameter `([^`]*)`(?: with trait `([^`]*)`)?'''
+text = '''schränke den Typparameter `$1` ein'''
+
+[[meldung]]
+muster = '''the size for values of type `([^`]*)` cannot be known at compilation time'''
+text = '''die Größe von Werten des Typs `$1` ist bei der Übersetzung unbekannt'''
+
+[[meldung]]
+muster = '''doesn't have a size known at compile-time'''
+text = '''hat keine bei der Übersetzung bekannte Größe'''
+
+[[meldung]]
+muster = '''`([^`]*)` is not an iterator'''
+text = '''`$1` ist kein `Iterator`'''
+
+[[meldung]]
+muster = '''`([^`]*)` cannot be dereferenced'''
+text = '''`$1` kann nicht dereferenziert werden'''
+
+[[meldung]]
+muster = '''the type `([^`]*)` cannot be indexed by `([^`]*)`'''
+text = '''der Typ `$1` lässt sich nicht mit `$2` indizieren'''
+
+[[meldung]]
+muster = '''cannot index into a value of type `([^`]*)`'''
+text = '''ein Wert vom Typ `$1` lässt sich nicht indizieren'''
+
+[[meldung]]
+muster = '''the trait `([^`]*)` is not dyn compatible'''
+text = '''das Merkmal `$1` ist nicht `dyn`-tauglich'''
+
+[[meldung]]
+muster = '''recursive type `([^`]*)` has infinite size'''
+text = '''der rekursive Typ `$1` hat unendliche Größe'''
+
+[[meldung]]
+muster = '''recursive without indirection'''
+text = '''rekursiv ohne Indirektion'''
+
+[[meldung]]
+muster = '''insert some indirection \(e\.g\., a `Box`, `Rc`, or `&`\) to break the cycle'''
+text = '''füge eine Indirektion ein (z. B. `Box`, `Rc` oder `&`), um den Kreis zu brechen'''
+
+# ---------------------------------------------------------------- `?`
+
+[[meldung]]
+muster = '''the `\?` operator can only be used (?:in|on) .*'''
+text = '''der `?`-Operator geht nur in Funktionen, die `Result` oder `Option` zurückgeben'''
+
+[[meldung]]
+muster = '''cannot use the `\?` operator in a function that returns `([^`]*)`'''
+text = '''der `?`-Operator geht nicht in einer Funktion, die `$1` zurückgibt'''
+
+[[meldung]]
+muster = '''this function should return `Result` or `Option` to accept `\?`'''
+text = '''diese Funktion sollte `Result` oder `Option` zurückgeben, um `?` zu erlauben'''
+
+[[meldung]]
+muster = '''consider adding return type'''
+text = '''ergänze einen Rückgabetyp'''
+
+[[meldung]]
+muster = '''`\?` couldn't convert the error to `([^`]*)`'''
+text = '''`?` konnte den Fehler nicht in `$1` umwandeln'''
+
+# ---------------------------------------------------------------- Besitz und Ausleihen
+
+[[meldung]]
+muster = '''borrow of moved value: `([^`]*)`'''
+text = '''Ausleihe eines verschobenen Werts: `$1`'''
+
+[[meldung]]
+muster = '''use of moved value: `([^`]*)`'''
+text = '''Verwendung eines verschobenen Werts: `$1`'''
+
+[[meldung]]
+muster = '''use of moved value'''
+text = '''Verwendung eines verschobenen Werts'''
+
+[[meldung]]
+muster = '''value moved here'''
+text = '''der Wert wurde hier verschoben'''
+
+[[meldung]]
+muster = '''value moved here, in previous iteration of loop'''
+text = '''der Wert wurde hier verschoben, in einem früheren Schleifendurchlauf'''
+
+[[meldung]]
+muster = '''value moved into closure here'''
+text = '''der Wert wurde hier in den Funktionsabschluss verschoben'''
+
+[[meldung]]
+muster = '''value borrowed here after move'''
+text = '''der Wert wird hier nach dem Verschieben ausgeliehen'''
+
+[[meldung]]
+muster = '''value used here after move'''
+text = '''der Wert wird hier nach dem Verschieben verwendet'''
+
+[[meldung]]
+muster = '''`([^`]*)` moved due to this method call'''
+text = '''`$1` wurde durch diesen Methodenaufruf verschoben'''
+
+[[meldung]]
+muster = '''move occurs because `([^`]*)` has type `([^`]*)`, which does not implement the `Copy` trait'''
+text = '''verschoben, weil `$1` den Typ `$2` hat, der `Copy` nicht umsetzt'''
+
+[[meldung]]
+muster = '''move occurs because value has type `([^`]*)`, which does not implement the `Copy` trait'''
+text = '''verschoben, weil der Wert den Typ `$1` hat, der `Copy` nicht umsetzt'''
+
+[[meldung]]
+muster = '''consider cloning the value if the performance cost is acceptable'''
+text = '''klone den Wert, wenn die Kosten vertretbar sind'''
+
+[[meldung]]
+muster = '''consider changing this parameter type in (.+?) `([^`]*)` to borrow instead if owning the value isn't necessary'''
+text = '''lass $1 `$2` den Wert ausleihen, wenn sie ihn nicht besitzen muss'''
+
+[[meldung]]
+muster = '''this parameter takes ownership of the value'''
+text = '''dieser Parameter übernimmt den Wert'''
+
+[[meldung]]
+muster = '''in this (function|method)'''
+text = '''in dieser $1'''
+
+[[meldung]]
+muster = '''cannot move out of index of `([^`]*)`'''
+text = '''aus einem Index von `$1` kann nicht verschoben werden'''
+
+[[meldung]]
+muster = '''cannot move out of `([^`]*)` which is behind a shared reference'''
+text = '''aus `$1` hinter einer geteilten Referenz kann nicht verschoben werden'''
+
+[[meldung]]
+muster = '''cannot move out of `([^`]*)` which is behind a mutable reference'''
+text = '''aus `$1` hinter einer veränderlichen Referenz kann nicht verschoben werden'''
+
+[[meldung]]
+muster = '''cannot move out of a shared reference'''
+text = '''aus einer geteilten Referenz kann nicht verschoben werden'''
+
+[[meldung]]
+muster = '''cannot assign twice to immutable variable `([^`]*)`'''
+text = '''der unveränderlichen Variable `$1` kann nicht zweimal zugewiesen werden'''
+
+[[meldung]]
+muster = '''cannot assign twice to immutable variable'''
+text = '''der unveränderlichen Variable kann nicht zweimal zugewiesen werden'''
+
+[[meldung]]
+muster = '''first assignment to `([^`]*)`'''
+text = '''erste Zuweisung an `$1`'''
+
+[[meldung]]
+muster = '''consider making this binding mutable(?:: `([^`]*)`)?'''
+text = '''mach diese Bindung veränderlich'''
+
+[[meldung]]
+muster = '''to modify the original value, take a borrow instead'''
+text = '''leihe den Wert aus, um das Original zu ändern'''
+
+[[meldung]]
+muster = '''cannot borrow `([^`]*)` as mutable, as it is not declared as mutable'''
+text = '''`$1` kann nicht veränderlich ausgeliehen werden, da es nicht als veränderlich deklariert ist'''
+
+[[meldung]]
+muster = '''cannot borrow `([^`]*)` as mutable, as it is behind a `&` reference'''
+text = '''`$1` kann nicht veränderlich ausgeliehen werden, da es hinter einer `&`-Referenz liegt'''
+
+[[meldung]]
+muster = '''cannot borrow as mutable'''
+text = '''kann nicht veränderlich ausgeliehen werden'''
+
+[[meldung]]
+muster = '''`([^`]*)` is a `&` reference, so the data it refers to cannot be (?:borrowed as mutable|written)'''
+text = '''`$1` ist eine `&`-Referenz, deshalb können die Daten dahinter nicht verändert werden'''
+
+[[meldung]]
+muster = '''cannot assign to `([^`]*)`, which is behind a `&` reference'''
+text = '''an `$1` kann nicht zugewiesen werden, da es hinter einer `&`-Referenz liegt'''
+
+[[meldung]]
+muster = '''consider changing this to be mutable'''
+text = '''mach dies veränderlich'''
+
+[[meldung]]
+muster = '''consider changing this to be a mutable reference(?: in the `impl` method and the `trait` definition)?'''
+text = '''mach dies zu einer veränderlichen Referenz'''
+
+[[meldung]]
+muster = '''consider changing this binding's type'''
+text = '''ändere den Typ dieser Bindung'''
+
+[[meldung]]
+muster = '''cannot borrow `([^`]*)` as mutable because it is also borrowed as immutable'''
+text = '''`$1` kann nicht veränderlich ausgeliehen werden, weil es auch unveränderlich ausgeliehen ist'''
+
+[[meldung]]
+muster = '''cannot borrow `([^`]*)` as immutable because it is also borrowed as mutable'''
+text = '''`$1` kann nicht unveränderlich ausgeliehen werden, weil es auch veränderlich ausgeliehen ist'''
+
+[[meldung]]
+muster = '''cannot borrow `([^`]*)` as mutable more than once at a time'''
+text = '''`$1` kann nicht mehrmals gleichzeitig veränderlich ausgeliehen werden'''
+
+[[meldung]]
+muster = '''immutable borrow occurs here'''
+text = '''hier wird unveränderlich ausgeliehen'''
+
+[[meldung]]
+muster = '''mutable borrow occurs here'''
+text = '''hier wird veränderlich ausgeliehen'''
+
+[[meldung]]
+muster = '''first mutable borrow occurs here'''
+text = '''hier wird zum ersten Mal veränderlich ausgeliehen'''
+
+[[meldung]]
+muster = '''second mutable borrow occurs here'''
+text = '''hier wird zum zweiten Mal veränderlich ausgeliehen'''
+
+[[meldung]]
+muster = '''immutable borrow later used here'''
+text = '''die unveränderliche Ausleihe wird später hier benutzt'''
+
+[[meldung]]
+muster = '''mutable borrow later used here'''
+text = '''die veränderliche Ausleihe wird später hier benutzt'''
+
+[[meldung]]
+muster = '''first borrow later used here'''
+text = '''die erste Ausleihe wird später hier benutzt'''
+
+[[meldung]]
+muster = '''first borrow later used by call'''
+text = '''die erste Ausleihe wird später vom Aufruf benutzt'''
+
+[[meldung]]
+muster = '''borrow later used here'''
+text = '''die Ausleihe wird später hier benutzt'''
+
+[[meldung]]
+muster = '''borrow later (?:stored|captured) here.*'''
+text = '''die Ausleihe wird später hier gespeichert'''
+
+[[meldung]]
+muster = '''`([^`]*)` does not live long enough'''
+text = '''`$1` lebt nicht lange genug'''
+
+[[meldung]]
+muster = '''borrowed value does not live long enough'''
+text = '''der ausgeliehene Wert lebt nicht lange genug'''
+
+[[meldung]]
+muster = '''cannot move out of `([^`]*)` because it is borrowed'''
+text = '''aus `$1` kann nicht verschoben werden, da es ausgeliehen ist'''
+
+[[meldung]]
+muster = '''move out of `([^`]*)` occurs here'''
+text = '''`$1` wird hier verschoben'''
+
+[[meldung]]
+muster = '''borrow of `([^`]*)` occurs here'''
+text = '''`$1` wird hier ausgeliehen'''
+
+[[meldung]]
+muster = '''variable `([^`]*)` declared here'''
+text = '''die Variable `$1` wird hier deklariert'''
+
+[[meldung]]
+muster = '''`([^`]*)` is a collection that stores borrowed references, but `([^`]*)` does not live long enough to be stored in it'''
+text = '''`$1` ist eine Sammlung, die ausgeliehene Referenzen speichert, aber `$2` lebt nicht lange genug, um darin gespeichert zu werden'''
+
+[[meldung]]
+muster = '''buffer reuse with borrowed references requires unsafe code or restructuring'''
+text = '''einen Puffer mit ausgeliehenen Referenzen wiederzuverwenden erfordert unsicheren Code oder einen Umbau'''
+
+[[meldung]]
+muster = '''`([^`]*)` dropped here while still borrowed'''
+text = '''`$1` wird hier aufgeräumt, während es noch ausgeliehen ist'''
+
+[[meldung]]
+muster = '''`([^`]*)` is borrowed here'''
+text = '''`$1` wird hier ausgeliehen'''
+
+[[meldung]]
+muster = '''binding `([^`]*)` declared here'''
+text = '''die Bindung `$1` wird hier deklariert'''
+
+[[meldung]]
+muster = '''temporary value dropped while borrowed'''
+text = '''temporärer Wert wird aufgeräumt, während er ausgeliehen ist'''
+
+[[meldung]]
+muster = '''creates a temporary value which is freed while still in use'''
+text = '''erzeugt einen temporären Wert, der noch während der Benutzung freigegeben wird'''
+
+[[meldung]]
+muster = '''temporary value is freed at the end of this statement'''
+text = '''der temporäre Wert wird am Ende dieser Anweisung freigegeben'''
+
+[[meldung]]
+muster = '''consider using a `let` binding to create a longer lived value'''
+text = '''verwende eine `let`-Bindung für einen länger lebenden Wert'''
+
+[[meldung]]
+muster = '''cannot return reference to local variable `([^`]*)`'''
+text = '''eine Referenz auf die lokale Variable `$1` kann nicht zurückgegeben werden'''
+
+[[meldung]]
+muster = '''cannot return value referencing local variable `([^`]*)`'''
+text = '''ein Wert, der auf die lokale Variable `$1` verweist, kann nicht zurückgegeben werden'''
+
+[[meldung]]
+muster = '''returns a (?:reference|value referencing data) (?:to data )?owned by the current function'''
+text = '''gibt eine Referenz auf Daten der aktuellen Funktion zurück'''
+
+[[meldung]]
+muster = '''closure may outlive the current function, but it borrows `([^`]*)`, which is owned by the current function'''
+text = '''der Funktionsabschluss kann die Funktion überleben, leiht aber `$1` aus, das der Funktion gehört'''
+
+[[meldung]]
+muster = '''to force the closure to take ownership of `([^`]*)` .*use the `move` keyword'''
+text = '''mit `move` übernimmt der Funktionsabschluss `$1`'''
+
+[[meldung]]
+muster = '''used binding `([^`]*)` isn't initialized'''
+text = '''die benutzte Bindung `$1` ist nicht initialisiert'''
+
+[[meldung]]
+muster = '''binding declared here but left uninitialized'''
+text = '''die Bindung wird hier deklariert, aber nicht initialisiert'''
+
+[[meldung]]
+muster = '''`([^`]*)` used here but it isn't initialized'''
+text = '''`$1` wird hier benutzt, ist aber nicht initialisiert'''
+
+[[meldung]]
+muster = '''consider assigning a value'''
+text = '''weise einen Wert zu'''
+
+# ---------------------------------------------------------------- Lebensdauern
+
+[[meldung]]
+muster = '''missing lifetime specifiers?'''
+text = '''die Angabe einer Lebensdauer fehlt'''
+
+[[meldung]]
+muster = '''expected named lifetime parameter'''
+text = '''benannter Lebensdauer-Parameter erwartet'''
+
+[[meldung]]
+muster = '''this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `([^`]*)` or `([^`]*)`'''
+text = '''der Rückgabetyp dieser Funktion enthält einen ausgeliehenen Wert, aber die Signatur sagt nicht, ob er von `$1` oder `$2` ausgeliehen ist'''
+
+[[meldung]]
+muster = '''this function's return type contains a borrowed value, but there is no value for it to be borrowed from'''
+text = '''der Rückgabetyp dieser Funktion enthält einen ausgeliehenen Wert, aber es gibt nichts, wovon er ausgeliehen sein könnte'''
+
+[[meldung]]
+muster = '''consider introducing a named lifetime parameter'''
+text = '''führe einen benannten Lebensdauer-Parameter ein'''
+
+[[meldung]]
+muster = '''consider using the `'static` lifetime.*'''
+text = '''verwende die Lebensdauer `'static`'''
+
+[[meldung]]
+muster = '''lifetime may not live long enough'''
+text = '''die Lebensdauer reicht womöglich nicht aus'''
+
+# ---------------------------------------------------------------- Muster
+
+[[meldung]]
+muster = '''non-exhaustive patterns: (.+) not covered'''
+text = '''nicht erschöpfende Muster: $1 nicht abgedeckt'''
+
+[[meldung]]
+muster = '''patterns? (.+) not covered'''
+text = '''Muster $1 nicht abgedeckt'''
+
+[[meldung]]
+muster = '''not covered'''
+text = '''nicht abgedeckt'''
+
+[[meldung]]
+muster = '''ensure that all possible cases are being handled by adding a match arm.*'''
+text = '''behandle alle möglichen Fälle, etwa mit einem weiteren Zweig wie gezeigt'''
+
+[[meldung]]
+muster = '''the matched value is of type `([^`]*)`'''
+text = '''der verglichene Wert hat den Typ `$1`'''
+
+[[meldung]]
+muster = '''`let` bindings require an "irrefutable pattern", like a `struct` or an `enum` with only one variant'''
+text = '''`let`-Bindungen brauchen ein unwiderlegbares Muster, etwa eine Struktur oder eine Aufzählung mit nur einer Variante'''
+
+[[meldung]]
+muster = '''you might want to use `let\.\.\.else` to handle the variants? that (?:isn't|aren't) matched'''
+text = '''mit `let ... else` lässt sich der nicht abgedeckte Fall behandeln'''
+
+[[meldung]]
+muster = '''refutable pattern in local binding'''
+text = '''widerlegbares Muster in einer lokalen Bindung'''
+
+[[meldung]]
+muster = '''reference pattern not allowed when implicitly borrowing'''
+text = '''Referenzmuster sind nicht erlaubt, während implizit ausgeliehen wird'''
+
+[[meldung]]
+muster = '''cannot explicitly dereference within an implicitly-borrowing pattern'''
+text = '''in einem implizit ausleihenden Muster kann nicht ausdrücklich dereferenziert werden'''
+
+[[meldung]]
+muster = '''this non-reference pattern matches on a reference type `([^`]*)`'''
+text = '''dieses Muster ohne Referenz passt auf den Referenztyp `$1`'''
+
+[[meldung]]
+muster = '''matching on a reference type with a non-reference pattern implicitly borrows the contents'''
+text = '''ein Muster ohne Referenz auf einem Referenztyp leiht den Inhalt implizit aus'''
+
+[[meldung]]
+muster = '''match on the reference with a reference pattern to avoid implicitly borrowing'''
+text = '''vergleiche die Referenz mit einem Referenzmuster, dann wird nicht implizit ausgeliehen'''
+
+[[meldung]]
+muster = '''unreachable pattern'''
+text = '''unerreichbares Muster'''
+
+[[meldung]]
+muster = '''no value can reach this'''
+text = '''kein Wert kann hier ankommen'''
+
+[[meldung]]
+muster = '''matches all the relevant values'''
+text = '''deckt alle relevanten Werte ab'''
+
+[[meldung]]
+muster = '''matches any value'''
+text = '''deckt jeden Wert ab'''
+
+# ---------------------------------------------------------------- Syntax
+
+[[meldung]]
+muster = '''expected one of (.+), found `([^`]*)`'''
+text = '''erwartet eines von $1, gefunden `$2`'''
+
+[[meldung]]
+muster = '''expected one of (.+)'''
+text = '''erwartet eines von $1'''
+
+[[meldung]]
+muster = '''expected (.+?) after (.+)'''
+text = '''erwartet $1 nach $2'''
+
+[[meldung]]
+muster = '''add `([^`]*)` here'''
+text = '''füge hier `$1` ein'''
+
+[[meldung]]
+muster = '''unexpected token'''
+text = '''unerwartetes Symbol'''
+
+[[meldung]]
+muster = '''unexpected token: `([^`]*)`'''
+text = '''unerwartetes Symbol: `$1`'''
+
+[[meldung]]
+muster = '''unexpected closing delimiter: `([^`]*)`'''
+text = '''unerwartete schließende Klammer: `$1`'''
+
+[[meldung]]
+muster = '''mismatched closing delimiter(?:: `([^`]*)`)?'''
+text = '''falsche schließende Klammer'''
+
+[[meldung]]
+muster = '''this file contains an unclosed delimiter'''
+text = '''diese Datei enthält eine nicht geschlossene Klammer'''
+
+[[meldung]]
+muster = '''unclosed delimiter'''
+text = '''nicht geschlossene Klammer'''
+
+[[meldung]]
+muster = '''closing delimiter possibly meant for this'''
+text = '''die schließende Klammer gehört womöglich hierzu'''
+
+[[meldung]]
+muster = '''missing `([^`]*)`'''
+text = '''`$1` fehlt'''
+
+[[meldung]]
+muster = '''unknown start of token: (.*)'''
+text = '''unbekannter Anfang eines Zeichens: $1'''
+
+[[meldung]]
+muster = '''unterminated double quote string'''
+text = '''nicht abgeschlossene Zeichenkette'''
+
+[[meldung]]
+muster = '''character literal may only contain one codepoint'''
+text = '''ein Zeichenliteral darf nur ein Zeichen enthalten'''
+
+[[meldung]]
+muster = '''if you meant to write a string literal, use double quotes'''
+text = '''für ein Zeichenkettenliteral verwende doppelte Anführungszeichen'''
+
+[[meldung]]
+muster = '''invalid suffix `([^`]*)` for (?:number|float|integer) literal'''
+text = '''ungültiges Suffix `$1` für ein Zahlenliteral'''
+
+[[meldung]]
+muster = '''the suffix must be one of the (?:numeric|integral|floating-point) types.*'''
+text = '''das Suffix muss ein Zahlentyp sein'''
+
+[[meldung]]
+muster = '''invalid suffix `([^`]*)`'''
+text = '''ungültiges Suffix `$1`'''
+
+[[meldung]]
+muster = '''missing semicolon'''
+text = '''Semikolon fehlt'''
+
+[[meldung]]
+muster = '''unexpected `([^`]*)`'''
+text = '''unerwartet: `$1`'''
+
+[[meldung]]
+muster = '''expected expression, found (.+)'''
+text = '''Ausdruck erwartet, gefunden $1'''
+
+[[meldung]]
+muster = '''expected (.+)'''
+text = '''erwartet: $1'''
+
+[[meldung]]
+muster = '''literal out of range for `([^`]*)`'''
+text = '''Literal außerhalb des Wertebereichs von `$1`'''
+
+[[meldung]]
+muster = '''the literal `([^`]*)` does not fit into the type `([^`]*)` whose range is `([^`]*)`'''
+text = '''das Literal `$1` passt nicht in den Typ `$2` mit dem Wertebereich `$3`'''
+
+[[meldung]]
+muster = '''consider using the type `([^`]*)` instead'''
+text = '''verwende stattdessen den Typ `$1`'''
+
+# ---------------------------------------------------------------- Warnungen
+
+[[meldung]]
+muster = '''unused variable: `([^`]*)`'''
+text = '''unbenutzte Variable: `$1`'''
+
+[[meldung]]
+muster = '''unused variables: (.+)'''
+text = '''unbenutzte Variablen: $1'''
+
+[[meldung]]
+muster = '''if this is intentional, prefix it with an underscore(?:: `([^`]*)`)?'''
+text = '''falls das Absicht ist, stelle einen Unterstrich voran'''
+
+[[meldung]]
+muster = '''consider using `([^`]*)` instead'''
+text = '''verwende stattdessen `$1`'''
+
+[[meldung]]
+muster = '''`(#\[[^`]*\])` \(part of `(#\[[^`]*\])`\) on by default'''
+text = '''`$1` (Teil von `$2`) ist standardmäßig aktiv'''
+
+[[meldung]]
+muster = '''`(#\[[^`]*\])` on by default'''
+text = '''`$1` ist standardmäßig aktiv'''
+
+[[meldung]]
+muster = '''the lint level is defined here'''
+text = '''die Stufe dieses Lints wird hier festgelegt'''
+
+[[meldung]]
+muster = '''unused import: `([^`]*)`'''
+text = '''unbenutzter Import: `$1`'''
+
+[[meldung]]
+muster = '''unused imports: (.+)'''
+text = '''unbenutzte Importe: $1'''
+
+[[meldung]]
+muster = '''remove the whole `use` item'''
+text = '''entferne die ganze `use`-Anweisung'''
+
+[[meldung]]
+muster = '''remove the unused imports?'''
+text = '''entferne den unbenutzten Import'''
+
+[[meldung]]
+muster = '''variable does not need to be mutable'''
+text = '''die Variable muss nicht veränderlich sein'''
+
+[[meldung]]
+muster = '''remove this `mut`'''
+text = '''entferne dieses `mut`'''
+
+[[meldung]]
+muster = '''value assigned to `([^`]*)` is never read'''
+text = '''der Wert, der `$1` zugewiesen wird, wird nie gelesen'''
+
+[[meldung]]
+muster = '''maybe it is overwritten before being read\?'''
+text = '''vielleicht wird er vor dem Lesen überschrieben?'''
+
+[[meldung]]
+muster = '''variable `([^`]*)` is assigned to, but never used'''
+text = '''der Variable `$1` wird zugewiesen, sie wird aber nie benutzt'''
+
+[[meldung]]
+muster = '''(.+?) `([^`]*)` is never (?:used|read)'''
+text = '''$1 `$2` wird nie benutzt'''
+
+[[meldung]]
+muster = '''(.+?) `([^`]*)` is never constructed'''
+text = '''$1 `$2` wird nie erzeugt'''
+
+[[meldung]]
+muster = '''(.+?) ((?:`[^`]*`(?:,? and |, )?)+) are never (?:used|read)'''
+text = '''$1 $2 werden nie benutzt'''
+
+[[meldung]]
+muster = '''(.+?) ((?:`[^`]*`(?:,? and |, )?)+) are never constructed'''
+text = '''$1 $2 werden nie erzeugt'''
+
+[[meldung]]
+muster = '''(.+?) in this (?:struct|enum|implementation|trait|module)'''
+text = '''$1 hierin'''
+
+[[meldung]]
+muster = '''`([^`]*)` has (?:a derived impl for the trait|derived impls for the traits) (.+), but (?:this is|these are) intentionally ignored during dead code analysis'''
+text = '''`$1` hat abgeleitete Umsetzungen ($2); diese zählen bei der Suche nach totem Code absichtlich nicht'''
+
+[[meldung]]
+muster = '''(.+?) `([^`]*)` should have a snake case name'''
+text = '''$1 `$2` sollte in Schlangenschreibweise (klein_mit_unterstrich) benannt sein'''
+
+[[meldung]]
+muster = '''(.+?) `([^`]*)` should have an upper camel case name'''
+text = '''$1 `$2` sollte in großer Kamelschreibweise (GroßUndZusammen) benannt sein'''
+
+[[meldung]]
+muster = '''(.+?) `([^`]*)` should have an upper case name'''
+text = '''$1 `$2` sollte in Großbuchstaben benannt sein'''
+
+[[meldung]]
+muster = '''convert the identifier to snake case(?:: `([^`]*)`)?'''
+text = '''schreibe den Bezeichner in Schlangenschreibweise'''
+
+[[meldung]]
+muster = '''convert the identifier to upper camel case(?:: `([^`]*)`)?'''
+text = '''schreibe den Bezeichner in großer Kamelschreibweise'''
+
+[[meldung]]
+muster = '''convert the identifier to upper case(?:: `([^`]*)`)?'''
+text = '''schreibe den Bezeichner in Großbuchstaben'''
+
+[[meldung]]
+muster = '''unreachable statement'''
+text = '''unerreichbare Anweisung'''
+
+[[meldung]]
+muster = '''unreachable expression'''
+text = '''unerreichbarer Ausdruck'''
+
+[[meldung]]
+muster = '''any code following this expression is unreachable'''
+text = '''jeder Code nach diesem Ausdruck ist unerreichbar'''
+
+[[meldung]]
+muster = '''unused `([^`]*)` that must be used'''
+text = '''unbenutztes `$1`, das benutzt werden muss'''
+
+[[meldung]]
+muster = '''unused return value of `([^`]*)` that must be used'''
+text = '''unbenutzter Rückgabewert von `$1`, der benutzt werden muss'''
+
+[[meldung]]
+muster = '''this `([^`]*)` may be an `([^`]*)` variant, which should be handled'''
+text = '''dieses `$1` kann eine `$2`-Variante sein, die behandelt werden sollte'''
+
+[[meldung]]
+muster = '''use `let _ = \.\.\.` to ignore the resulting value'''
+text = '''schreibe `let _ = …`, um das Ergebnis bewusst zu verwerfen'''
+
+[[meldung]]
+muster = '''unnecessary parentheses around (.+)'''
+text = '''unnötige Klammern um $1'''
+
+[[meldung]]
+muster = '''remove these parentheses'''
+text = '''entferne diese Klammern'''
+
+[[meldung]]
+muster = '''denote infinite loops with `([^`]*)`'''
+text = '''schreibe Endlosschleifen als `$1`'''
+
+[[meldung]]
+muster = '''comparison is useless due to type limits'''
+text = '''der Vergleich ist wegen der Grenzen des Typs nutzlos'''
+
+[[meldung]]
+muster = '''function cannot return without recursing'''
+text = '''die Funktion kann nicht ohne Rekursion zurückkehren'''
+
+[[meldung]]
+muster = '''cannot return without recursing'''
+text = '''kehrt nie ohne Rekursion zurück'''
+
+[[meldung]]
+muster = '''recursive call site'''
+text = '''rekursiver Aufruf'''
+
+[[meldung]]
+muster = '''a `loop` may express intention better if this is on purpose'''
+text = '''ein `loop` drückt die Absicht besser aus, falls das gewollt ist'''
+
+[[meldung]]
+muster = '''this arithmetic operation will overflow'''
+text = '''diese Rechenoperation läuft über'''
+
+[[meldung]]
+muster = '''this operation will panic at runtime'''
+text = '''diese Operation stürzt zur Laufzeit ab'''
+
+[[meldung]]
+muster = '''attempt to compute `([^`]*)`, which would overflow'''
+text = '''`$1` würde überlaufen'''
+
+[[meldung]]
+muster = '''index out of bounds: the length is (\d+) but the index is (\d+)'''
+text = '''Index außerhalb der Grenzen: die Länge ist $1, aber der Index ist $2'''
+
+[[meldung]]
+muster = '''irrefutable `if let` pattern'''
+text = '''unwiderlegbares Muster in `if let`'''
+
+[[meldung]]
+muster = '''use of deprecated (.+?) `([^`]*)`(?:: .*)?'''
+text = '''$1 `$2` ist veraltet'''
+
+[[meldung]]
+muster = '''call expression requires function'''
+text = '''ein Aufruf braucht eine Funktion'''
+
+[[meldung]]
+muster = '''the placeholder `_` is not allowed within types on item signatures for (.+)'''
+text = '''der Platzhalter `_` ist in Signaturen von $1 nicht erlaubt'''
+
+[[meldung]]
+muster = '''not allowed in type signatures'''
+text = '''in Typsignaturen nicht erlaubt'''
+
+[[meldung]]
+muster = '''replace with the correct return type'''
+text = '''ersetze ihn durch den richtigen Rückgabetyp'''
+
+[[meldung]]
+muster = '''if you want to iterate between .*'''
+text = '''für einen Zahlenbereich schreibe `a..b` (ohne Ende) oder `a..=b` (mit Ende)'''
+
+[[meldung]]
+muster = '''you might have meant to use (.+)'''
+text = '''gemeint war womöglich $1'''
+
+[[meldung]]
+muster = '''you might have meant to write `([^`]*)`'''
+text = '''gemeint war womöglich `$1`'''
+
+[[meldung]]
+muster = '''a field by that name exists in `Self`'''
+text = '''in `Self` gibt es ein Feld mit diesem Namen'''
+
+[[meldung]]
+muster = '''you might have meant to use the available field'''
+text = '''gemeint war womöglich das vorhandene Feld'''

@@ -1,0 +1,29 @@
+// Liest Zahlen aus einer Datei; Fehler werden mit `?` weitergereicht.
+benutze standard::dateisystem;
+
+typ Ergebnis_<T> = Ergebnis<T, Schachtel<dynamisch standard::fehlertyp::Fehlertyp>>;
+
+funktion lies_zahlen(pfad: &text) -> Ergebnis_<Vektor<g64>> {
+    sei inhalt = dateisystem::zu_zeichenkette_lesen(pfad)?;
+    sei veränderlich zahlen = Vektor::neu();
+    für (nr, zeile) in inhalt.zeilen().nummerieren() {
+        sei zeile = zeile.trimmen();
+        wenn zeile.ist_leer() || zeile.beginnt_mit('#') {
+            weiter;
+        }
+        vergleiche zeile.zerlegen::<g64>() {
+            Gut(z) => zahlen.hinzufügen(z),
+            Fehler(e) => fehlerzeilenausgabe!("Zeile {}: „{zeile}“ übersprungen ({e})", nr + 1),
+        }
+    }
+    Gut(zahlen)
+}
+
+funktion haupt() -> Ergebnis_<()> {
+    sei zahlen = lies_zahlen("daten/zahlen.txt")?;
+    sei summe: g64 = zahlen.durchlaufen().summe();
+    sei größte = zahlen.durchlaufen().max();
+    zeilenausgabe!("{} Zahlen, Summe {summe}, größte {:?}", zahlen.länge(), größte);
+    zeilenausgabe!("Durchschnitt: {:.2}", summe als k64 / zahlen.länge() als k64);
+    Gut(())
+}

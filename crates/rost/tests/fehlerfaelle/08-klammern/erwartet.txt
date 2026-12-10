@@ -1,0 +1,11 @@
+fehler: falsche schließende Klammer
+ --> quelle/haupt.rost:4:1
+  |
+1 | funktion haupt() {
+  |                  - die schließende Klammer gehört womöglich hierzu
+2 |     sei x = (1 + 2;
+  |             ^ nicht geschlossene Klammer
+...
+4 | }
+  | ^ falsche schließende Klammer
+  |

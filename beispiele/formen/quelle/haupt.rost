@@ -1,0 +1,59 @@
+// Strukturen, Merkmale und Merkmalsobjekte.
+
+merkmal Form {
+    funktion fläche(&selbst) -> k64;
+    funktion name(&selbst) -> Zeichenkette;
+}
+
+#[ableiten(Diagnose, Klonbar, TeilweiseGleichwertig)]
+struktur Rechteck {
+    breite: k64,
+    höhe: k64,
+}
+
+#[ableiten(Diagnose)]
+struktur Kreis {
+    radius: k64,
+}
+
+umsetzung Form für Rechteck {
+    funktion fläche(&selbst) -> k64 {
+        selbst.breite * selbst.höhe
+    }
+    funktion name(&selbst) -> Zeichenkette {
+        "Rechteck".zu_zeichenkette()
+    }
+}
+
+umsetzung Form für Kreis {
+    funktion fläche(&selbst) -> k64 {
+        standard::k64::konstanten::PI * selbst.radius.potenz_g(2)
+    }
+    funktion name(&selbst) -> Zeichenkette {
+        "Kreis".zu_zeichenkette()
+    }
+}
+
+umsetzung standard::formatierung::Anzeige für Rechteck {
+    funktion formatierung(&selbst, f: &veränderlich standard::formatierung::Formatierer) -> standard::formatierung::Ergebnis {
+        schreiben!(f, "{} × {}", selbst.breite, selbst.höhe)
+    }
+}
+
+funktion haupt() {
+    sei formen: Vektor<Schachtel<dynamisch Form>> = vektor![
+        Schachtel::neu(Rechteck { breite: 3.0, höhe: 4.0 }),
+        Schachtel::neu(Kreis { radius: 1.5 }),
+    ];
+    für form in &formen {
+        zeilenausgabe!("{:<10} Fläche {:>8.3}", form.name(), form.fläche());
+    }
+    sei gesamt: k64 = formen.durchlaufen().abbilden(|f| f.fläche()).summe();
+    zeilenausgabe!("Gesamt: {gesamt:.2}");
+
+    sei r = Rechteck { breite: 2.0, höhe: 5.0 };
+    sei kopie = r.klonen();
+    zeilenausgabe!("{r} gleich {kopie}: {}", r == kopie);
+    zeilenausgabe!("{:?}", Kreis { radius: 0.5 });
+    zeilenausgabe!("{:#?}", r);
+}

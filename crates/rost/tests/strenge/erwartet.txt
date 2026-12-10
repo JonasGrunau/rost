@@ -1,0 +1,56 @@
+fehler: Englischer Bezeichner `derive` ist in Rost nicht erlaubt
+ --> verstoesse.rost:1:3
+  |
+1 | #[derive(Debug)]
+  |   ^^^^^^ 
+  |
+  = hilfe: verwende `ableiten`
+fehler: Englischer Bezeichner `Debug` ist in Rost nicht erlaubt
+ --> verstoesse.rost:1:10
+  |
+1 | #[derive(Debug)]
+  |          ^^^^^ 
+  |
+  = hilfe: verwende `Diagnose`
+fehler: Englische Lebensdauer `'static` ist in Rost nicht erlaubt
+ --> verstoesse.rost:2:22
+  |
+2 | struktur P<'a> { x: &'static text, y: &'a text }
+  |                      ^^^^^^^ 
+  |
+  = hilfe: verwende `'statisch`
+fehler: Englischer Bezeichner `println` ist in Rost nicht erlaubt
+ --> verstoesse.rost:4:5
+  |
+4 |     println!("hallo");
+  |     ^^^^^^^ 
+  |
+  = hilfe: verwende `zeilenausgabe`
+fehler: Englischer Bezeichner `len` ist in Rost nicht erlaubt
+ --> verstoesse.rost:6:15
+  |
+6 |     sei n = v.len();
+  |               ^^^ 
+  |
+  = hilfe: verwende `länge`
+fehler: `laenge` ist keine Rost-Schreibweise
+ --> verstoesse.rost:7:9
+  |
+7 |     sei laenge = 3;
+  |         ^^^^^^ 
+  |
+  = hilfe: Rost schreibt Umlaute aus: verwende `länge`
+fehler: Englisches Literal-Suffix `f64` ist in Rost nicht erlaubt
+ --> verstoesse.rost:8:16
+  |
+8 |     sei x = 2.0f64;
+  |                ^^^ 
+  |
+  = hilfe: verwende `k64`
+fehler: Englischer Bezeichner `fn` ist in Rost nicht erlaubt
+ --> verstoesse.rost:9:9
+  |
+9 |     sei r#fn = 1;
+  |         ^^^^ 
+  |
+  = hilfe: verwende `funktion`

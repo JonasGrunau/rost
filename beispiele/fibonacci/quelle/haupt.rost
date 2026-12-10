@@ -1,0 +1,46 @@
+// Ein eigener Durchlauf (Iterator) und Funktionsabschlüsse.
+
+struktur Fibonacci {
+    aktuell: n64,
+    nächste: n64,
+}
+
+umsetzung Durchlauf für Fibonacci {
+    typ Element = n64;
+
+    funktion nächstes(&veränderlich selbst) -> Vielleicht<Selbst::Element> {
+        sei wert = selbst.aktuell;
+        sei neu = selbst.aktuell.geprüft_addieren(selbst.nächste)?;
+        selbst.aktuell = selbst.nächste;
+        selbst.nächste = neu;
+        Etwas(wert)
+    }
+}
+
+funktion fibonacci() -> Fibonacci {
+    Fibonacci { aktuell: 0, nächste: 1 }
+}
+
+funktion haupt() {
+    sei erste: Vektor<n64> = fibonacci().nehmen(12).sammeln();
+    zeilenausgabe!("erste zwölf: {erste:?}");
+
+    sei gerade_summe: n64 = fibonacci().nehmen_solange(|&f| f < 4_000_000).filtern(|f| f % 2 == 0).summe();
+    zeilenausgabe!("Summe der geraden unter vier Millionen: {gerade_summe}");
+
+    sei anzahl = fibonacci().zählen();
+    zeilenausgabe!("{anzahl} Fibonacci-Zahlen passen in n64");
+
+    sei verhältnis = fibonacci()
+        .verzahnen(fibonacci().überspringen(1))
+        .überspringen(30)
+        .abbilden(|(a, b)| b als k64 / a als k64)
+        .nächstes()
+        .auspacken();
+    zeilenausgabe!("Goldener Schnitt ≈ {verhältnis:.10}");
+
+    sei quadrat = |x: n64| x * x;
+    sei verdoppeln = |x: n64| 2 * x;
+    sei beides: Vektor<n64> = erste.durchlaufen().kopiert().abbilden(quadrat).abbilden(verdoppeln).nehmen(6).sammeln();
+    zeilenausgabe!("2·f²: {beides:?}");
+}

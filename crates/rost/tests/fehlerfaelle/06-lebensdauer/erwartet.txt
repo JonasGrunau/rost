@@ -1,0 +1,54 @@
+fehler[E0597]: `x` lebt nicht lange genug
+  --> quelle/haupt.rost:6:13
+   |
+ 5 |         sei x = 5;
+   |             - die Bindung `x` wird hier deklariert
+ 6 |         r = &x;
+   |             ^^ der ausgeliehene Wert lebt nicht lange genug
+ 7 |     }
+   |     - `x` wird hier aufgeräumt, während es noch ausgeliehen ist
+ 8 |     zeilenausgabe!("{}", r);
+   |                          - die Ausleihe wird später hier benutzt
+...
+11 |     sei veränderlich w: Vektor<&Zeichenkette> = Vektor::neu();
+   |         -------------- die Variable `w` wird hier deklariert
+   |
+   = hinweis: `w` ist eine Sammlung, die ausgeliehene Referenzen speichert, aber `x` lebt nicht lange genug, um darin gespeichert zu werden
+   = hilfe: einen Puffer mit ausgeliehenen Referenzen wiederzuverwenden erfordert unsicheren Code oder einen Umbau
+fehler[E0507]: aus einem Index von `Vektor<Zeichenkette>` kann nicht verschoben werden
+  --> quelle/haupt.rost:10:13
+   |
+10 |     sei s = v[0];
+   |             ^^^^ verschoben, weil der Wert den Typ `Zeichenkette` hat, der `Kopierbar` nicht umsetzt
+   |
+   = hilfe: leihe hier aus: `&`
+   = hilfe: klone den Wert, wenn die Kosten vertretbar sind: `.klonen()`
+fehler[E0716]: temporärer Wert wird aufgeräumt, während er ausgeliehen ist
+  --> quelle/haupt.rost:12:19
+   |
+12 |     w.hinzufügen(&Zeichenkette::von("x"));
+   |                   ^^^^^^^^^^^^^^^^^^^^^^ erzeugt einen temporären Wert, der noch während der Benutzung freigegeben wird
+   |                                          - der temporäre Wert wird am Ende dieser Anweisung freigegeben
+13 |     zeilenausgabe!("{:?}", w);
+   |                            - die Ausleihe wird später hier benutzt
+   |
+   = hilfe: verwende eine `sei`-Bindung für einen länger lebenden Wert: `sei bindung = Zeichenkette::von("x");`, `bindung`
+fehler[E0505]: aus `a` kann nicht verschoben werden, da es ausgeliehen ist
+  --> quelle/haupt.rost:16:16
+   |
+14 |     sei a = Zeichenkette::von("a");
+   |         - die Bindung `a` wird hier deklariert
+15 |     sei b = &a;
+   |             -- `a` wird hier ausgeliehen
+16 |     verbrauche(a);
+   |                ^ `a` wird hier verschoben
+17 |     zeilenausgabe!("{}{}", b, s);
+   |                            - die Ausleihe wird später hier benutzt
+   |
+   = hilfe: klone den Wert, wenn die Kosten vertretbar sind: `.klonen()`
+fehler[E0515]: eine Referenz auf die lokale Variable `s` kann nicht zurückgegeben werden
+  --> quelle/haupt.rost:19:66
+   |
+19 | funktion gib() -> &'statisch text { sei s = Zeichenkette::neu(); &s }
+   |                                                                  ^^ gibt eine Referenz auf Daten der aktuellen Funktion zurück
+   |

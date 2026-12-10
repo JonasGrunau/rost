@@ -1,0 +1,6 @@
+quadrat!(7) = 49
+quadrat!(1 + 2) = 9
+größtes!(3, 9, 4) = 9
+eins          1
+zwei          4
+drei          3

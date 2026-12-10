@@ -1,0 +1,7 @@
+# Rost source is highlighted with the Rust grammar on GitHub
+*.rost linguist-language=Rust
+
+# generated files
+woerterbuch/englisch.txt linguist-generated
+crates/rost-laufzeit/src/wortschatz.rs linguist-generated
+crates/rost/tests/fehlerfaelle/*/meldungen.json linguist-generated

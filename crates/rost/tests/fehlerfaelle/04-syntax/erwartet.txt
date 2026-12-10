@@ -1,0 +1,24 @@
+fehler: erwartet `;`, gefunden Schlüsselwort `sei`
+ --> quelle/haupt.rost:2:14
+  |
+2 |     sei x = 5
+  |              ^ 
+3 |     sei y = 6;
+  |     --- unerwartetes Symbol
+  |
+  = hilfe: füge hier `;` ein
+warnung[unbenutzte_variablen]: unbenutzte Variable: `x`
+ --> quelle/haupt.rost:2:9
+  |
+2 |     sei x = 5
+  |         ^ 
+  |
+  = hinweis: `#[warne(unbenutzte_variablen)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv
+  = hilfe: falls das Absicht ist, stelle einen Unterstrich voran: `_x`
+warnung[unbenutzte_variablen]: unbenutzte Variable: `y`
+ --> quelle/haupt.rost:3:9
+  |
+3 |     sei y = 6;
+  |         ^ 
+  |
+  = hilfe: falls das Absicht ist, stelle einen Unterstrich voran: `_y`

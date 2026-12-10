@@ -1,0 +1,8 @@
+fehler[E0308]: Typen stimmen nicht überein
+ --> quelle/haupt.rost:2:23
+  |
+2 |     sei x: [g32; 2] = [1, 2, 3];
+  |            -------- erwartet wegen dieser Angabe
+  |                       ^^^^^^^^^ erwartet eine Reihung der Länge 2, gefunden eine der Länge 3
+  |
+  = hilfe: gib die tatsächliche Länge der Reihung an: `3`

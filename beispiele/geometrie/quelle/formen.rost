@@ -1,0 +1,10 @@
+öffentlich modul kreis;
+öffentlich modul quadrat;
+
+öffentlich benutze kreis::Kreis;
+öffentlich benutze quadrat::Quadrat;
+
+öffentlich merkmal Fläche {
+    funktion fläche(&selbst) -> k64;
+    funktion name(&selbst) -> &'statisch text;
+}

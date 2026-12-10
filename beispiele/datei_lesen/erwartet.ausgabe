@@ -1,0 +1,4 @@
+4 Zahlen, Summe 45, größte Etwas(30)
+Durchschnitt: 11.25
+--- Fehlerausgabe ---
+Zeile 4: „abc“ übersprungen (ungültige Ziffer in der Zeichenkette)

@@ -1,0 +1,35 @@
+fehler[E0425]: Typ `Unbekannt` gibt es in diesem Gültigkeitsbereich nicht
+ --> quelle/haupt.rost:6:12
+  |
+6 |     sei z: Unbekannt = 1;
+  |            ^^^^^^^^^ in diesem Gültigkeitsbereich nicht gefunden
+  |
+fehler[E0433]: Modul oder Kiste `sammlungen` gibt es in diesem Gültigkeitsbereich nicht
+ --> quelle/haupt.rost:7:13
+  |
+7 |     sei m = sammlungen::Streutabelle::neu();
+  |             ^^^^^^^^^^ unbekanntes Modul oder unbekannte Kiste `sammlungen`
+  |
+  = hilfe: möglicher Import: `benutze standard::sammlungen::Streutabelle;`
+  = hilfe: wenn du `Streutabelle` importierst, verwende es direkt
+fehler[E0603]: Funktion `geheim` ist privat
+ --> quelle/haupt.rost:4:12
+  |
+4 |     innen::geheim();
+  |            ^^^^^^ Funktion ist privat
+  |
+hinweis: Funktion `geheim` ist hier definiert
+ --> quelle/haupt.rost:1:15
+  |
+1 | modul innen { funktion geheim() {} öffentlich struktur S { feld: g32 } }
+  |               ^^^^^^^^^^^^^^^^^ 
+  |
+fehler[E0277]: der `?`-Operator geht nur in Funktionen, die `Ergebnis` oder `Vielleicht` zurückgeben
+ --> quelle/haupt.rost:3:32
+  |
+2 | funktion haupt() {
+  | ---------------- diese Funktion sollte `Ergebnis` oder `Vielleicht` zurückgeben, um `?` zu erlauben
+3 |     sei n: g32 = "5".zerlegen()?;
+  |                                ^ der `?`-Operator geht nicht in einer Funktion, die `()` zurückgibt
+  |
+  = hilfe: ergänze einen Rückgabetyp: `-> Ergebnis<(), Schachtel<dynamisch standard::fehlertyp::Fehlertyp>>`, `Gut(())`

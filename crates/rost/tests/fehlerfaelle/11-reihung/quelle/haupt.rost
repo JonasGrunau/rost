@@ -1,0 +1,4 @@
+funktion haupt() {
+    sei x: [g32; 2] = [1, 2, 3];
+    zeilenausgabe!("{:?}", x);
+}

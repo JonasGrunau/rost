@@ -1,0 +1,14 @@
+funktion haupt() {
+    sei r;
+    {
+        sei x = 5;
+        r = &x;
+    }
+    zeilenausgabe!("{}", r);
+    sei v = vektor![Zeichenkette::neu()];
+    sei s = v[0];
+    struktur P;
+    zeilenausgabe!("{}", P);
+    sei t: Vielleicht<g32> = Etwas(1);
+    sei n: g32 = t;
+}

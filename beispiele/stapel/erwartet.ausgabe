@@ -1,0 +1,7 @@
+Stapel: [1 | 4 | 9 | 16]
+oben: Etwas(16)
+genommen: Etwas(16)
+Stapel: [1 | 4 | 9]
+leer: wahr, oben: Nichts
+Rost ist Rust
+Stapel { elemente: [1, 4, 9] }

@@ -1,0 +1,5 @@
+funktion haupt() {
+    sei prim = vektor![falsch, falsch, wahr, wahr, falsch, wahr];
+    sei zahlen: Vektor<ngröße> = prim.durchlaufen().nummerieren().filtern(|(_, &p)| p).abbilden(|(z, _)| z).sammeln();
+    zeilenausgabe!("{zahlen:?}");
+}

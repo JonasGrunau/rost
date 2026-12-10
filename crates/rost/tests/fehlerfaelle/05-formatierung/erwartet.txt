@@ -1,0 +1,24 @@
+fehler[E0277]: `P` setzt `standard::formatierung::Anzeige` nicht um
+  --> quelle/haupt.rost:11:26
+   |
+11 |     zeilenausgabe!("{}", P);
+   |                     -- benötigt von diesem Platzhalter
+   |                          ^ `P` kann nicht mit `{}` ausgegeben werden
+   |
+hilfe: das Merkmal `standard::formatierung::Anzeige` ist für `P` nicht umgesetzt
+  --> quelle/haupt.rost:10:5
+   |
+10 |     struktur P;
+   |     ^^^^^^^^^^ 
+   |
+   = hinweis: in Formatzeichenketten geht stattdessen vielleicht `{:?}` (oder `{:#?}` für eingerückte Ausgabe)
+fehler[E0308]: Typen stimmen nicht überein
+  --> quelle/haupt.rost:13:18
+   |
+13 |     sei n: g32 = t;
+   |            --- erwartet wegen dieser Angabe
+   |                  ^ erwartet `g32`, gefunden `Vielleicht<g32>`
+   |
+   = hinweis: erwartet: Typ `g32`
+              gefunden: Aufzählung `Vielleicht<g32>`
+   = hilfe: verwende `Vielleicht::erwarten`, um den `Vielleicht<g32>`-Wert auszupacken (Absturz, falls er `Vielleicht::Nichts` ist): `.erwarten("GRUND")`

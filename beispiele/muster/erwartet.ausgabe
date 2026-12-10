@@ -1,0 +1,17 @@
+Bewegen { x: 0, y: 0 }           → bleibt stehen
+Bewegen { x: 3, y: 3 }           → diagonal um 3
+Bewegen { x: 1, y: -2 }          → nach (1, -2)
+Schreiben("Grüße")               → Text mit 5 Zeichen
+Schreiben("")                    → leerer Text
+Farbe(200, 0, 0)                 → ein Rot (200)
+Farbe(255, 165, 0)               → #ffa500
+Beenden                          → beenden
+ 95 Punkte: sehr gut
+ 80 Punkte: gut
+ 60 Punkte: bestanden
+ 40 Punkte: nicht bestanden (glatt)
+ 33 Punkte: nicht bestanden
+120 Punkte: ungültig
+erster 4, letzter 42
+zweiter 8, danach 4 weitere
+gerade [4, 8, 16, 42], ungerade [15, 23]

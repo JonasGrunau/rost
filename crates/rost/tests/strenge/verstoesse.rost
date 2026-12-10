@@ -1,0 +1,11 @@
+#[derive(Debug)]
+struktur P<'a> { x: &'static text, y: &'a text }
+funktion haupt() {
+    println!("hallo");
+    sei v: Vektor<g32> = Vektor::neu();
+    sei n = v.len();
+    sei laenge = 3;
+    sei x = 2.0f64;
+    sei r#fn = 1;
+    sei Länge = länge;
+}

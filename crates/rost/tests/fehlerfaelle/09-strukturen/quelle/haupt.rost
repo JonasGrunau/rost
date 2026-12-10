@@ -1,0 +1,9 @@
+struktur Punkt { x: g32, y: g32 }
+merkmal Form { funktion fläche(&selbst) -> k64; funktion name(&selbst) -> Zeichenkette; }
+umsetzung Form für Punkt { funktion fläche(&selbst) -> k64 { 0.0 } }
+funktion haupt() {
+    sei p = Punkt { x: 1 };
+    sei q = Punkt { x: 1, y: 2, z: 3 };
+    zeilenausgabe!("{}", p.z);
+    sei a = p == q;
+}

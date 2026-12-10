@@ -1,0 +1,13 @@
+funktion haupt() {
+    sei x: g32 = "hallo";
+    sei y = unbekannt + 1;
+    sei z: Zeichenkette = 5;
+    sei v: Vektor<g32> = Vektor::neu();
+    v.gibtsnicht();
+    f(1, 2);
+    sei p: UnbekannterTyp = 1;
+    sei q = "a" + 1;
+    sei w = Etwas(3);
+    vergleiche w { Etwas(_) => {} }
+}
+funktion f(a: g32) -> g32 { a }

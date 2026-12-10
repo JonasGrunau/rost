@@ -1,0 +1,23 @@
+// Nebenläufigkeit: Fäden, geteilter Besitz (Arz) und eine Sperre.
+benutze standard::faden;
+benutze standard::synchron::{Arz, Sperre};
+
+funktion haupt() {
+    sei zähler = Arz::neu(Sperre::neu(0n64));
+    sei veränderlich fäden = Vektor::neu();
+
+    für nummer in 1..=4n64 {
+        sei zähler = Arz::klonen(&zähler);
+        fäden.hinzufügen(faden::erzeugen(verschiebe || {
+            // jeder Faden summiert seinen eigenen Bereich
+            sei teilsumme: n64 = ((nummer - 1) * 250 + 1..=nummer * 250).summe();
+            *zähler.sperren().auspacken() += teilsumme;
+            teilsumme
+        }));
+    }
+
+    sei teilsummen: Vektor<n64> = fäden.in_durchlauf().abbilden(|f| f.verbinden().auspacken()).sammeln();
+    zeilenausgabe!("Teilsummen: {teilsummen:?}");
+    zeilenausgabe!("Summe 1 bis 1000: {}", *zähler.sperren().auspacken());
+    behaupten_gleich!(*zähler.sperren().auspacken(), 1000 * 1001 / 2);
+}

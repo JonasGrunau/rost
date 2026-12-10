@@ -1,0 +1,89 @@
+warnung[unbenutzte_importe]: unbenutzter Import: `standard::sammlungen::Streutabelle`
+ --> quelle/haupt.rost:1:9
+  |
+1 | benutze standard::sammlungen::Streutabelle;
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 
+  |
+  = hinweis: `#[warne(unbenutzte_importe)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv
+  = hilfe: entferne die ganze `benutze`-Anweisung
+warnung[nicht_kamelschreibweise_typen]: Typ `kleiner_name` sollte in großer Kamelschreibweise (GroßUndZusammen) benannt sein
+  --> quelle/haupt.rost:10:10
+   |
+10 | struktur kleiner_name;
+   |          ^^^^^^^^^^^^ 
+   |
+   = hinweis: `#[warne(nicht_kamelschreibweise_typen)]` (Teil von `#[warne(nicht_standardstil)]`) ist standardmäßig aktiv
+   = hilfe: schreibe den Bezeichner in großer Kamelschreibweise: `KleinerName`
+warnung[unerreichbarer_code]: unerreichbare Anweisung
+ --> quelle/haupt.rost:7:5
+  |
+6 |     zurück;
+  |     ------ jeder Code nach diesem Ausdruck ist unerreichbar
+7 |     zeilenausgabe!("nie");
+  |     ^^^^^^^^^^^^^^^^^^^^^ 
+  |
+  = hinweis: `#[warne(unerreichbarer_code)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv
+warnung[unbenutzt_veränderlich]: die Variable muss nicht veränderlich sein
+ --> quelle/haupt.rost:4:9
+  |
+4 |     sei veränderlich k = 1;
+  |         ^^^^^^^^^^^^^^ 
+  |
+  = hinweis: `#[warne(unbenutzt_veränderlich)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv
+  = hilfe: entferne dieses `veränderlich`
+warnung[unbenutzte_variablen]: unbenutzte Variable: `unbenutzt`
+ --> quelle/haupt.rost:3:9
+  |
+3 |     sei unbenutzt = 5;
+  |         ^^^^^^^^^ 
+  |
+  = hinweis: `#[warne(unbenutzte_variablen)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv
+  = hilfe: falls das Absicht ist, stelle einen Unterstrich voran: `_unbenutzt`
+warnung[toter_code]: Funktion `tot` wird nie benutzt
+ --> quelle/haupt.rost:9:10
+  |
+9 | funktion tot() {}
+  |          ^^^ 
+  |
+  = hinweis: `#[warne(toter_code)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv
+warnung[toter_code]: Struktur `kleiner_name` wird nie erzeugt
+  --> quelle/haupt.rost:10:10
+   |
+10 | struktur kleiner_name;
+   |          ^^^^^^^^^^^^ 
+   |
+warnung[toter_code]: Funktion `GrosseFunktion` wird nie benutzt
+  --> quelle/haupt.rost:11:10
+   |
+11 | funktion GrosseFunktion() {}
+   |          ^^^^^^^^^^^^^^ 
+   |
+warnung[toter_code]: Funktion `ergebnis` wird nie benutzt
+  --> quelle/haupt.rost:12:10
+   |
+12 | funktion ergebnis() -> Ergebnis<(), ()> { Gut(()) }
+   |          ^^^^^^^^ 
+   |
+warnung[toter_code]: Funktion `nutze` wird nie benutzt
+  --> quelle/haupt.rost:13:10
+   |
+13 | funktion nutze() { ergebnis(); }
+   |          ^^^^^ 
+   |
+warnung[nicht_schlangenschreibweise]: Funktion `GrosseFunktion` sollte in Schlangenschreibweise (klein_mit_unterstrich) benannt sein
+  --> quelle/haupt.rost:11:10
+   |
+11 | funktion GrosseFunktion() {}
+   |          ^^^^^^^^^^^^^^ 
+   |
+   = hinweis: `#[warne(nicht_schlangenschreibweise)]` (Teil von `#[warne(nicht_standardstil)]`) ist standardmäßig aktiv
+   = hilfe: schreibe den Bezeichner in Schlangenschreibweise: `grosse_funktion`
+warnung[unbenutztes_muss_benutzt_werden]: unbenutztes `Ergebnis`, das benutzt werden muss
+  --> quelle/haupt.rost:13:20
+   |
+13 | funktion nutze() { ergebnis(); }
+   |                    ^^^^^^^^^^ 
+   |
+   = hinweis: dieses `Ergebnis` kann eine `Fehler`-Variante sein, die behandelt werden sollte
+   = hinweis: `#[warne(unbenutztes_muss_benutzt_werden)]` (Teil von `#[warne(unbenutzt)]`) ist standardmäßig aktiv
+   = hilfe: schreibe `sei _ = …`, um das Ergebnis bewusst zu verwerfen: `sei _ =`

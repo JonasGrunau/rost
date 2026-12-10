@@ -1,0 +1,24 @@
+fehler[E0004]: nicht erschöpfende Muster: `Farbe::Blau` nicht abgedeckt
+ --> quelle/haupt.rost:3:16
+  |
+3 |     vergleiche f { Farbe::Rot => "rot", Farbe::Grün => "grün" }
+  |                ^ Muster `Farbe::Blau` nicht abgedeckt
+  |
+hinweis: `Farbe` ist hier definiert
+ --> quelle/haupt.rost:1:12
+  |
+1 | aufzählung Farbe { Rot, Grün, Blau }
+  |            ^^^^^ 
+  |                               ---- nicht abgedeckt
+  |
+  = hinweis: der verglichene Wert hat den Typ `Farbe`
+  = hilfe: behandle alle möglichen Fälle, etwa mit einem weiteren Zweig wie gezeigt: `, Farbe::Blau => zu_erledigen!()`
+fehler[E0005]: widerlegbares Muster in einer lokalen Bindung
+ --> quelle/haupt.rost:7:9
+  |
+7 |     sei Etwas(y) = x;
+  |         ^^^^^^^^ Muster `Nichts` nicht abgedeckt
+  |
+  = hinweis: `sei`-Bindungen brauchen ein unwiderlegbares Muster, etwa eine Struktur oder eine Aufzählung mit nur einer Variante
+  = hinweis: der verglichene Wert hat den Typ `Vielleicht<g32>`
+  = hilfe: mit `sei ... sonst` lässt sich der nicht abgedeckte Fall behandeln: `sonst { zu_erledigen!() }`

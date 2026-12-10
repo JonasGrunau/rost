@@ -1,0 +1,10 @@
+fehler[E0308]: Typen stimmen nicht überein
+ --> quelle/haupt.rost:3:81
+  |
+3 |     sei wahre: Vektor<&(g32, wahrheitswert)> = paare.durchlaufen().filtern(|(_, &w)| w).sammeln();
+  |                                                                             ------- erwartet wegen dieser Angabe
+  |                                                                                 ^^ erwartet `wahrheitswert`, gefunden `&_`
+  |
+  = hinweis: erwartet: Typ `wahrheitswert`
+             gefunden: Referenz `&_`
+  = hilfe: entferne `&` aus dem Muster

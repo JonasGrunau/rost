@@ -1,0 +1,47 @@
+// `haupt` gibt einen eigenen Fehlertyp zurück.
+
+#[ableiten(Diagnose)]
+aufzählung KontoFehler {
+    Unterdeckung { fehlbetrag: n32 },
+    Gesperrt,
+}
+
+umsetzung standard::formatierung::Anzeige für KontoFehler {
+    funktion formatierung(&selbst, f: &veränderlich standard::formatierung::Formatierer) -> standard::formatierung::Ergebnis {
+        vergleiche selbst {
+            KontoFehler::Unterdeckung { fehlbetrag } => schreiben!(f, "es fehlen {fehlbetrag} €"),
+            KontoFehler::Gesperrt => schreiben!(f, "das Konto ist gesperrt"),
+        }
+    }
+}
+
+struktur Konto {
+    stand: n32,
+    gesperrt: wahrheitswert,
+}
+
+umsetzung Konto {
+    funktion abheben(&veränderlich selbst, summe: n32) -> Ergebnis<n32, KontoFehler> {
+        wenn selbst.gesperrt {
+            zurück Fehler(KontoFehler::Gesperrt);
+        }
+        wenn summe > selbst.stand {
+            zurück Fehler(KontoFehler::Unterdeckung { fehlbetrag: summe - selbst.stand });
+        }
+        selbst.stand -= summe;
+        Gut(selbst.stand)
+    }
+}
+
+funktion haupt() -> Ergebnis<(), KontoFehler> {
+    sei veränderlich konto = Konto { stand: 100, gesperrt: falsch };
+    zeilenausgabe!("Rest nach 30: {}", konto.abheben(30)?);
+    vergleiche konto.abheben(500) {
+        Gut(rest) => zeilenausgabe!("Rest: {rest}"),
+        Fehler(e) => zeilenausgabe!("Abgelehnt: {e} ({e:?})"),
+    }
+    konto.gesperrt = wahr;
+    konto.abheben(10)?;
+    zeilenausgabe!("wird nicht erreicht");
+    Gut(())
+}

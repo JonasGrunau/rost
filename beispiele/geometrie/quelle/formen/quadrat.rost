@@ -1,0 +1,14 @@
+benutze über::Fläche;
+
+öffentlich struktur Quadrat {
+    öffentlich seite: k64,
+}
+
+umsetzung Fläche für Quadrat {
+    funktion fläche(&selbst) -> k64 {
+        selbst.seite * selbst.seite
+    }
+    funktion name(&selbst) -> &'statisch text {
+        "Quadrat"
+    }
+}
