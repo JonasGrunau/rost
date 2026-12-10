@@ -1,0 +1,48 @@
+> sei breite = 3
+  breite ← 3
+> sei höhe = 4.5
+  höhe ← 4.5
+> breite * höhe
+  = 13.5
+> sei fläche = breite * höhe / 2
+  fläche ← 6.75
+> fläche ^ 2 - 1
+  = 44.5625
+> -2 ^ 2
+  = -4
+> 2 ^ 3 ^ 2
+  = 512
+> (1 + 2) * (3 + 4) % 5
+  = 1
+> tiefe * 2
+  Fehler: die Variable `tiefe` gibt es nicht
+> 10 / (breite - 3)
+  Fehler: Division durch null
+> 2 * (3 + 4
+            ^
+  Fehler: erwartet: `)`
+> 7 $ 3
+    ^
+  Fehler: unbekanntes Zeichen `$`
+> sei = 5
+      ^
+  Fehler: erwartet: ein Name
+
+Ausdrucksbaum von `-a + 2 * b`:
+Rechnung(
+    Negation(
+        Variable(
+            "a",
+        ),
+    ),
+    '+',
+    Rechnung(
+        Zahl(
+            2.0,
+        ),
+        '*',
+        Variable(
+            "b",
+        ),
+    ),
+)

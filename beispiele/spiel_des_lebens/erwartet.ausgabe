@@ -1,0 +1,36 @@
+Generation 0 (5 lebende Zellen):
+·█········
+··█·······
+███·······
+··········
+··········
+··········
+
+Generation 1 (5 lebende Zellen):
+··········
+█·█·······
+·██·······
+·█········
+··········
+··········
+
+Generation 2 (5 lebende Zellen):
+··········
+··█·······
+█·█·······
+·██·······
+··········
+··········
+
+Generation 3 (5 lebende Zellen):
+··········
+·█········
+··██······
+·██·······
+··········
+··········
+
+Der Gleiter ist nach 120 Generationen wieder in seiner Ausgangslage (Torus 10 × 6).
+Block    ist ein Stillleben.
+Blinker  schwingt mit Periode 2.
+Kröte    schwingt mit Periode 2.

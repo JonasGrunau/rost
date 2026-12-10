@@ -1,16 +1,16 @@
 # Rost
 
-**Rust, aber auf Deutsch.** *Rust, but in German.*
+**Rust, aber auf Deutsch.**
 
-*Rost* is the German word for rust. It is also a strict German version of the
-Rust programming language. Every English word is replaced: keywords,
-types, the standard library, macros, the command line, compiler errors and the
-output of your programs. Write `fn` or `println!` and Rost refuses, telling you
-the German word to use instead.
+*Rost* ist eine streng deutsche Fassung der Programmiersprache Rust. Jedes
+englische Wort ist ersetzt: Schlüsselwörter, Typen, die Standardbibliothek,
+Makros, die Befehlszeile, die Fehlermeldungen des Compilers und die Ausgabe
+deiner Programme. Wer `fn` oder `println!` schreibt, bekommt einen Fehler mit
+dem deutschen Wort, das an diese Stelle gehört.
 
-Under the hood it is real Rust. Rost translates your code and lets `rustc` do
-the work, so you keep the borrow checker, zero-cost abstractions and native
-speed.
+Darunter steckt echtes Rust. Rost übersetzt deinen Code und überlässt die
+Arbeit `rustc`. Ausleihprüfung, Abstraktionen ohne Laufzeitkosten und die
+Geschwindigkeit nativen Codes bleiben also erhalten.
 
 <table>
 <tr><th>Rust</th><th>Rost</th></tr>
@@ -70,49 +70,50 @@ funktion haupt() {
 </tr>
 </table>
 
-## Getting started
+## Erste Schritte
 
-You need a Rust toolchain (`cargo` and `rustc`, e.g. from [rustup](https://rustup.rs)).
+Du brauchst eine Rust-Werkzeugkette (`cargo` und `rustc`, zum Beispiel über
+[rustup](https://rustup.rs)).
 
 ```sh
 git clone https://github.com/JonasGrunau/rost
 cd rost
 cargo install --path crates/rost
 
-rost neu hallo        # create a project
+rost neu hallo        # Projekt anlegen
 cd hallo
-rost starte           # build and run → Hallo, Welt!
+rost starte           # bauen und ausführen → Hallo, Welt!
 ```
 
-| Command | What it does |
+| Befehl | Wirkung |
 |---|---|
-| `rost neu <name>` | create a new project |
-| `rost starte [-- …]` | build and run; arguments after `--` go to the program |
-| `rost baue` | build (`--freigabe` for an optimized build) |
-| `rost prüfe` | check for errors without building |
-| `rost übersetze <datei>` | show the Rust code generated from a file |
-| `rost säubere` | delete the `ziel/` folder |
-| `rost hilfe` | show help |
+| `rost neu <name>` | neues Projekt anlegen |
+| `rost starte [-- …]` | bauen und ausführen; Argumente nach `--` gehen an das Programm |
+| `rost baue` | bauen (`--freigabe` für eine optimierte Fassung) |
+| `rost prüfe` | auf Fehler prüfen, ohne zu bauen |
+| `rost übersetze <datei>` | den aus einer Datei erzeugten Rust-Code zeigen |
+| `rost säubere` | den Ordner `ziel/` löschen |
+| `rost hilfe` | Hilfe anzeigen |
 
-A project consists of a `Rost.toml` and the sources in `quelle/`:
+Ein Projekt besteht aus einer `Rost.toml` und den Quelltexten in `quelle/`:
 
 ```
 hallo/
 ├── Rost.toml            [paket] name = "hallo", version = "0.1.0"
 ├── quelle/
-│   ├── haupt.rost       entry point: funktion haupt()
-│   ├── formen.rost      loaded by `modul formen;` in haupt.rost
+│   ├── haupt.rost       Einstiegspunkt: funktion haupt()
+│   ├── formen.rost      geladen durch `modul formen;` in haupt.rost
 │   └── formen/
-│       └── kreis.rost   loaded by `öffentlich modul kreis;` in formen.rost
-└── ziel/                build output
+│       └── kreis.rost   geladen durch `öffentlich modul kreis;` in formen.rost
+└── ziel/                Bauergebnisse
 ```
 
-## German all the way down
+## Deutsch bis in die letzte Zeile
 
-### Compiler errors
+### Fehlermeldungen
 
-Rost reads `rustc`'s messages, translates them and points into your `.rost`
-file. Code in the messages is translated back into Rost.
+Rost liest die Meldungen von `rustc`, übersetzt sie und zeigt auf die Stelle
+in deiner `.rost`-Datei. Code in den Meldungen erscheint wieder als Rost.
 
 ```
 fehler[E0382]: Ausleihe eines verschobenen Werts: `s`
@@ -135,13 +136,13 @@ hinweis: lass Funktion `verbrauche` den Wert ausleihen, wenn sie ihn nicht besit
   = hilfe: klone den Wert, wenn die Kosten vertretbar sind: `.klonen()`
 ```
 
-About 300 message templates cover type, name, borrow, lifetime, pattern and
-syntax errors as well as the common warnings. A message without a template is
-shown as `Meldung noch nicht übersetzt`, with the English original only when
-you pass `--urtext`. It is also logged to `ziel/unuebersetzt.log`, so missing
-translations are easy to collect.
+Rund 320 Vorlagen decken Typ-, Namens-, Ausleih-, Lebensdauer-, Muster- und
+Syntaxfehler ab, dazu die häufigen Warnungen. Hat eine Meldung keine Vorlage,
+zeigt Rost `Meldung noch nicht übersetzt` an; das englische Original gibt es
+nur mit `--urtext`. Jede solche Meldung landet außerdem in
+`ziel/unuebersetzt.log`, so lassen sich fehlende Übersetzungen leicht sammeln.
 
-### No English allowed
+### Kein Englisch erlaubt
 
 ```
 fehler: Englischer Bezeichner `println` ist in Rost nicht erlaubt
@@ -153,15 +154,21 @@ fehler: Englischer Bezeichner `println` ist in Rost nicht erlaubt
   = hilfe: verwende `zeilenausgabe`
 ```
 
-Rost rejects Rust keywords, the names of the standard library (about 3,000,
-taken from the official documentation), English literal suffixes such as
-`5i32`, and umlaut-free spellings such as `fuer` or `laenge`. Words that are
-the same in both languages, like `in`, `name`, `index` or `max`, are allowed.
+Rost lehnt Rust-Schlüsselwörter ab, ebenso die rund 3.000 Namen der
+Standardbibliothek (aus der offiziellen Dokumentation), englische
+Literal-Endungen wie `5i32` und Schreibweisen ohne Umlaute wie `fuer` oder
+`laenge`. Erlaubt sind Wörter, die in beiden Sprachen gleich lauten, etwa
+`in`, `name`, `index` oder `max`.
 
-### Program output
+Die Prüfung macht keine Ausnahmen: Im Beispiel `bibliothek` heißt die Variable
+für Kafkas *Der Process* `prozess`, denn `process` ist ein Modul der
+Standardbibliothek.
 
-The runtime translates what programs print: `wahr`/`falsch`,
-`Etwas(5)`/`Nichts`, `Gut(…)`/`Fehler(…)`, standard error messages, and crashes:
+### Programmausgabe
+
+Die Laufzeitbibliothek übersetzt, was Programme ausgeben: `wahr`/`falsch`,
+`Etwas(5)`/`Nichts`, `Gut(…)`/`Fehler(…)`, Fehlermeldungen der
+Standardbibliothek und Abstürze:
 
 ```
 Absturz in Faden 'haupt' bei quelle/haupt.rost:3:
@@ -173,9 +180,9 @@ Absturz in Faden 'haupt' bei quelle/haupt.rost:21:
 `Ergebnis::auspacken()` wurde auf einem `Fehler`-Wert aufgerufen: ZahlZerlegeFehler { art: UngültigeZiffer }
 ```
 
-## Vocabulary
+## Wortschatz
 
-### Keywords
+### Schlüsselwörter
 
 | Rust | Rost | Rust | Rost | Rust | Rost |
 |---|---|---|---|---|---|
@@ -191,18 +198,18 @@ Absturz in Faden 'haupt' bei quelle/haupt.rost:21:
 | `dyn` | `dynamisch` | `where` | `wobei` | `unsafe` | `unsicher` |
 | `async` / `await` | `asynchron` / `abwarten` | `true` / `false` | `wahr` / `falsch` | `macro_rules!` | `makro_regeln!` |
 
-### Primitive types
+### Grundtypen
 
-| Rust | Rost | |
+| Rust | Rost | Herkunft |
 |---|---|---|
-| `i8` … `i128`, `isize` | `g8` … `g128`, `ggröße` | *ganz* (whole) |
-| `u8` … `u128`, `usize` | `n8` … `n128`, `ngröße` | *natürlich* (natural) |
-| `f32`, `f64` | `k32`, `k64` | *Kommazahl* (decimal) |
+| `i8` … `i128`, `isize` | `g8` … `g128`, `ggröße` | *ganz* (ganze Zahlen) |
+| `u8` … `u128`, `usize` | `n8` … `n128`, `ngröße` | *natürlich* (natürliche Zahlen) |
+| `f32`, `f64` | `k32`, `k64` | *Kommazahl* |
 | `bool`, `char`, `str` | `wahrheitswert`, `zeichen`, `text` | |
 
-The type names double as literal suffixes: `5n8`, `2.0k64`.
+Die Typnamen dienen zugleich als Literal-Endungen: `5n8`, `2.0k64`.
 
-### A few names from the standard library
+### Einige Namen aus der Standardbibliothek
 
 | Rust | Rost | Rust | Rost |
 |---|---|---|---|
@@ -218,83 +225,113 @@ The type names double as literal suffixes: `5n8`, `2.0k64`.
 | `std::collections` | `standard::sammlungen` | `.unwrap()` | `.auspacken()` |
 | `#[derive(…)]` | `#[ableiten(…)]` | `.collect()` | `.sammeln()` |
 
-The full list, about 500 entries, is in
+Die vollständige Liste mit über 500 Einträgen steht in
 [`woerterbuch/woerterbuch.toml`](woerterbuch/woerterbuch.toml).
 
-## Examples
+## Beispiele
 
-Each example in [`beispiele/`](beispiele) has its expected output next to it
-(`erwartet.ausgabe`), and the test suite runs all of them.
+Neben jedem Beispiel in [`beispiele/`](beispiele) liegt seine erwartete
+Ausgabe (`erwartet.ausgabe`), und die Tests führen alle Beispiele aus. Eines
+startest du mit `cd beispiele/kleinsprache && rost starte`.
 
-| Example | Shows |
+### Größere Programme
+
+| Beispiel | Inhalt |
 |---|---|
-| [`fizzbuzz`](beispiele/fizzbuzz/quelle/haupt.rost) | loops, `vergleiche` on tuples |
-| [`primzahlen`](beispiele/primzahlen/quelle/haupt.rost) | sieve of Eratosthenes, iterator chains, `fenster`, `stücke` |
-| [`formen`](beispiele/formen/quelle/haupt.rost) | structs, traits, trait objects, `#[ableiten]`, `Anzeige` |
-| [`stapel`](beispiele/stapel/quelle/haupt.rost) | generics, trait bounds, `Vielleicht`, `solange sei` |
-| [`rechner`](beispiele/rechner/quelle/haupt.rost) | recursive enums, `Schachtel`, `?` with a custom error |
-| [`muster`](beispiele/muster/quelle/haupt.rost) | pattern matching: guards, ranges, `@` bindings, slices |
-| [`fibonacci`](beispiele/fibonacci/quelle/haupt.rost) | a custom `Durchlauf`, closures, overflow checks |
-| [`wortzählung`](beispiele/wortz%C3%A4hlung/quelle/haupt.rost) | `Streutabelle`, entries, sorting |
-| [`datei_lesen`](beispiele/datei_lesen/quelle/haupt.rost) | file I/O, error propagation with `?` |
-| [`fehlerrückgabe`](beispiele/fehlerr%C3%BCckgabe/quelle/haupt.rost) | `haupt` returning a custom error type |
-| [`fäden`](beispiele/f%C3%A4den/quelle/haupt.rost) | threads, `Arz`, `Sperre`, `verschiebe` closures |
-| [`makros`](beispiele/makros/quelle/haupt.rost) | `makro_regeln!` with repetitions |
-| [`geometrie`](beispiele/geometrie/quelle) | a project with several files and nested modules |
-| [`absturz`](beispiele/absturz/quelle/haupt.rost) | a deliberate crash and its German report |
+| [`kleinsprache`](beispiele/kleinsprache/quelle/haupt.rost) | Interpreter für eine kleine Rechensprache: Zerleger, Parser mit Operatorrangfolge, Variablen, Fehlermeldungen mit Spaltenmarkierung |
+| [`routenplaner`](beispiele/routenplaner/quelle/haupt.rost) | kürzeste Wege zwischen 16 deutschen Städten nach Dijkstra, mit `Halde`, `Umgekehrt` und Lebensdauern |
+| [`bibliothek`](beispiele/bibliothek/quelle/haupt.rost) | Ausleihverwaltung mit eigenem Fehlertyp, `Fehlertyp`, `Baumtabelle` und `?` in `haupt` |
+| [`matrizen`](beispiele/matrizen/quelle/haupt.rost) | generische Matrizen mit überladenen Operatoren (`Addition`, `Multiplikation`, `Index`), Matrixpotenz, Drehungen |
+| [`spiel_des_lebens`](beispiele/spiel_des_lebens/quelle/haupt.rost) | Conways Spiel des Lebens auf einem Torus, eigene `Anzeige`, Periodensuche |
 
-Run one with `cd beispiele/primzahlen && rost starte`.
-
-## How it works
+Ein Ausschnitt aus der Ausgabe von `kleinsprache`:
 
 ```
-quelle/*.rost ──► rost ──► ziel/rust/*.rs ──► cargo / rustc ──► program
+> sei höhe = 4.5
+  höhe ← 4.5
+…
+> 2 ^ 3 ^ 2
+  = 512
+…
+> 2 * (3 + 4
+            ^
+  Fehler: erwartet: `)`
+```
+
+### Kleinere Beispiele
+
+| Beispiel | Inhalt |
+|---|---|
+| [`fizzbuzz`](beispiele/fizzbuzz/quelle/haupt.rost) | Schleifen, `vergleiche` über Tupel |
+| [`primzahlen`](beispiele/primzahlen/quelle/haupt.rost) | Sieb des Eratosthenes, Durchlaufketten, `fenster`, `stücke` |
+| [`formen`](beispiele/formen/quelle/haupt.rost) | Strukturen, Merkmale, Merkmalsobjekte, `#[ableiten]`, `Anzeige` |
+| [`stapel`](beispiele/stapel/quelle/haupt.rost) | generische Typen, Merkmalsschranken, `Vielleicht`, `solange sei` |
+| [`rechner`](beispiele/rechner/quelle/haupt.rost) | rekursive Aufzählungen, `Schachtel`, `?` mit eigenem Fehlertyp |
+| [`muster`](beispiele/muster/quelle/haupt.rost) | Mustervergleich: Wächter, Bereiche, `@`-Bindungen, Teilstücke |
+| [`fibonacci`](beispiele/fibonacci/quelle/haupt.rost) | ein eigener `Durchlauf`, anonyme Funktionen, Überlaufprüfung |
+| [`wortzählung`](beispiele/wortz%C3%A4hlung/quelle/haupt.rost) | `Streutabelle`, Einträge, Sortieren |
+| [`datei_lesen`](beispiele/datei_lesen/quelle/haupt.rost) | Dateien lesen, Fehler mit `?` weiterreichen |
+| [`fehlerrückgabe`](beispiele/fehlerr%C3%BCckgabe/quelle/haupt.rost) | `haupt` gibt einen eigenen Fehlertyp zurück |
+| [`fäden`](beispiele/f%C3%A4den/quelle/haupt.rost) | Fäden, `Arz`, `Sperre`, `verschiebe`-Funktionen |
+| [`makros`](beispiele/makros/quelle/haupt.rost) | `makro_regeln!` mit Wiederholungen |
+| [`geometrie`](beispiele/geometrie/quelle) | ein Projekt aus mehreren Dateien mit verschachtelten Modulen |
+| [`absturz`](beispiele/absturz/quelle/haupt.rost) | ein absichtlicher Absturz und sein deutscher Bericht |
+
+## So funktioniert es
+
+```
+quelle/*.rost ──► rost ──► ziel/rust/*.rs ──► cargo / rustc ──► Programm
                    │                              │
-                   │  token rewrite                │  JSON diagnostics
-                   │  strictness checks            ▼
-                   │  source map  ◄────────── German error messages
+                   │  Symbole ersetzen            │  Diagnosen als JSON
+                   │  Strengeprüfung              ▼
+                   │  Quellkarte  ◄────────────── deutsche Fehlermeldungen
                    ▼
-          ziel/laufzeit/  (small runtime: German output and crash messages)
+          ziel/laufzeit/  (kleine Laufzeitbibliothek: deutsche Ausgabe und Absturzmeldungen)
 ```
 
-- **Translation.** Rost translates each `.rost` file token by token into a
-  `.rs` file. Comments, whitespace and line numbers stay the same, and a
-  source map records every change within a line. Tokens come from `rustc`'s
-  own lexer (published as `ra-ap-rustc_lexer`).
-- **Dictionary.**
-  [`woerterbuch/woerterbuch.toml`](woerterbuch/woerterbuch.toml) maps each
-  German word to exactly one English word. Because the mapping is one-to-one,
-  any program translates consistently and messages can be translated back
-  exactly.
-- **Diagnostics.** `rost` runs cargo with JSON output and never shows
-  `rustc`'s English rendering. It matches each message against the templates in
-  [`meldungen.toml`](crates/rost/src/meldungen.toml), maps the spans back into
-  the `.rost` file and renders them in the familiar `rustc` style.
-- **Runtime.** Format macros wrap their arguments, so `wahr`, `Etwas(…)` and
-  German field names come out. A panic hook prints German crash messages,
-  and `haupt` may return `Ergebnis` with a German error report.
+Rost übersetzt jede `.rost`-Datei Symbol für Symbol in eine `.rs`-Datei. Die
+Symbole liefert der Lexer von `rustc` selbst, veröffentlicht als
+`ra-ap-rustc_lexer`. Kommentare, Leerraum und Zeilennummern bleiben
+unverändert, und eine Quellkarte hält jede Änderung innerhalb einer Zeile fest.
 
-## Repository layout
+Das Wörterbuch [`woerterbuch/woerterbuch.toml`](woerterbuch/woerterbuch.toml)
+ordnet jedem deutschen Wort genau ein englisches zu und umgekehrt. Deshalb wird
+jedes Programm einheitlich übersetzt, und Meldungen lassen sich exakt
+zurückübersetzen.
+
+Cargo läuft mit JSON-Ausgabe, die englische Darstellung von `rustc` bekommst
+du nie zu sehen. Rost gleicht jede Meldung mit den Vorlagen in
+[`meldungen.toml`](crates/rost/src/meldungen.toml) ab, rechnet ihre Stellen in
+die `.rost`-Datei zurück und stellt sie im gewohnten Stil von `rustc` dar.
+
+Zur Laufzeit verpacken die Formatierungsmakros ihre Argumente, deshalb
+erscheinen `wahr`, `Etwas(…)` und deutsche Feldnamen. Ein eigener
+Absturzbehandler meldet Abstürze auf Deutsch, und wenn `haupt` einen `Fehler`
+zurückgibt, steht auch dieser Bericht auf Deutsch da.
+
+## Aufbau des Repositorys
 
 ```
-crates/rost/            the rost command (translator, diagnostics, project handling)
-crates/rost-laufzeit/   runtime library, embedded into every project
-woerterbuch/            the dictionary and the list of English std names
-beispiele/              example programs with expected output
+crates/rost/            der Befehl rost (Übersetzer, Diagnosen, Projektverwaltung)
+crates/rost-laufzeit/   Laufzeitbibliothek, wird in jedes Projekt eingebettet
+woerterbuch/            das Wörterbuch und die Liste englischer Namen der Standardbibliothek
+beispiele/              Beispielprogramme mit erwarteter Ausgabe
 ```
 
-## Extending the dictionary
+## Das Wörterbuch erweitern
 
-A standard library name without a German entry can't be used yet. To add one:
+Einen Namen der Standardbibliothek ohne deutschen Eintrag kannst du noch nicht
+benutzen. So fügst du einen hinzu:
 
-1. Add the pair to the right section of `woerterbuch/woerterbuch.toml`, e.g.
-   `"teilen_bei" = "split_at"` under `[methoden]`.
-2. Run `ROST_AKTUALISIEREN=1 cargo test -p rost --test woerterbuch`. This checks
-   the dictionary's rules (one-to-one, no collisions, no English, NFC) and
-   regenerates the runtime's word list.
+1. Trag das Paar in den passenden Abschnitt von `woerterbuch/woerterbuch.toml`
+   ein, etwa `"teilen_bei" = "split_at"` unter `[methoden]`.
+2. Führe `ROST_AKTUALISIEREN=1 cargo test -p rost --test woerterbuch` aus. Der
+   Test prüft die Regeln des Wörterbuchs (eindeutig in beide Richtungen, keine
+   Überschneidungen, kein Englisch, NFC) und erzeugt die Wortliste der Laufzeit
+   neu.
 
-The list of English names, `woerterbuch/englisch.txt`, is generated from the
-local Rust documentation with `cargo run -p rost --example inventar`.
+Die Liste der englischen Namen, `woerterbuch/englisch.txt`, entsteht aus der
+lokalen Rust-Dokumentation: `cargo run -p rost --example inventar`.
 
 ## Tests
 
@@ -302,28 +339,32 @@ local Rust documentation with `cargo run -p rost --example inventar`.
 cargo test --workspace
 ```
 
-- dictionary invariants
-- translator unit tests
-- strictness messages
-- German diagnostics for recorded compiler output of broken programs
-- end-to-end runs of every example
-- a leak scan that fails if any output contains a word from the English list
+- Regeln des Wörterbuchs
+- Modultests des Übersetzers
+- Meldungen der Strengeprüfung
+- deutsche Diagnosen für aufgezeichnete Compilerausgaben fehlerhafter Programme
+- vollständige Läufe aller Beispiele
+- eine Lecksuche, die fehlschlägt, sobald eine Ausgabe ein Wort von der
+  englischen Liste enthält
 
-After an intended change, regenerate the expected files with
-`ROST_AKTUALISIEREN=1 cargo test`.
+Nach einer gewollten Änderung erzeugt `ROST_AKTUALISIEREN=1 cargo test` die
+erwarteten Dateien neu.
 
-## Limits
+## Grenzen
 
-- Decimal numbers print with a point (`3.14`), not a German comma.
-- Some text can still come out English:
-  - aborts that skip the panic hook (stack overflow, out of memory)
-  - `Debug` output of standard library internals without a dictionary entry
+- Kommazahlen erscheinen mit Punkt (`3.14`), nicht mit deutschem Komma.
+- An einigen Stellen kann noch Englisch durchrutschen:
+  - Abbrüche, die den Absturzbehandler umgehen (Stapelüberlauf, Speichermangel)
+  - `Diagnose`-Ausgabe von Interna der Standardbibliothek, die nicht im
+    Wörterbuch stehen
   - `type_name`
-  - operating system messages missing from the runtime's table
-- Third-party crates are not supported yet.
-- Rost is an experiment and a language toy, not a production tool.
+  - Meldungen des Betriebssystems, die in der Tabelle der Laufzeit fehlen
+- Kisten von Drittanbietern werden noch nicht unterstützt.
+- Rost ist ein Experiment und ein Sprachspielzeug, kein Werkzeug für den
+  Produktiveinsatz.
 
-## License
+## Lizenz
 
-Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
-[MIT license](LICENSE-MIT), at your option.
+Rost steht nach deiner Wahl unter der
+[Apache License, Version 2.0](LICENSE-APACHE) oder der
+[MIT-Lizenz](LICENSE-MIT).

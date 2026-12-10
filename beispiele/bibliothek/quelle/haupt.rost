@@ -1,0 +1,175 @@
+// Eine kleine Bibliotheksverwaltung: Bücher aufnehmen, ausleihen,
+// zurückgeben, suchen und auswerten. Fehler sind ein eigener Typ, der das
+// Merkmal `Fehlertyp` umsetzt und deshalb auch mit `?` in `haupt` funktioniert.
+
+benutze standard::fehlertyp::Fehlertyp;
+benutze standard::formatierung;
+benutze standard::sammlungen::Baumtabelle;
+
+/// Höchstens so viele Bücher darf eine Person gleichzeitig ausleihen.
+konstante GRENZE: ngröße = 2;
+
+#[ableiten(Diagnose, Klonbar, Kopierbar, TeilweiseGleichwertig, Gleichwertig, TeilweiseGeordnet, Geordnet)]
+struktur BuchNr(n32);
+
+#[ableiten(Diagnose, Klonbar, Kopierbar, TeilweiseGleichwertig, Gleichwertig, TeilweiseGeordnet, Geordnet)]
+aufzählung Gattung {
+    Roman,
+    Drama,
+    Lyrik,
+    Sachbuch,
+}
+
+#[ableiten(Diagnose)]
+struktur Buch {
+    nr: BuchNr,
+    titel: &'statisch text,
+    autor: &'statisch text,
+    jahr: n16,
+    gattung: Gattung,
+    ausgeliehen_an: Vielleicht<Zeichenkette>,
+}
+
+umsetzung formatierung::Anzeige für Buch {
+    funktion formatierung(&selbst, f: &veränderlich formatierung::Formatierer) -> formatierung::Ergebnis {
+        schreiben!(f, "{:>3}  {:<32} {:<20} {}", selbst.nr.0, selbst.titel, selbst.autor, selbst.jahr)?;
+        wenn sei Etwas(leser) = &selbst.ausgeliehen_an {
+            schreiben!(f, "  → {leser}")?;
+        }
+        Gut(())
+    }
+}
+
+#[ableiten(Diagnose, TeilweiseGleichwertig)]
+aufzählung Ausleihfehler {
+    Unbekannt(BuchNr),
+    SchonVerliehen { titel: &'statisch text, an: Zeichenkette },
+    NichtVerliehen(&'statisch text),
+    ZuVieleBücher { leser: Zeichenkette },
+}
+
+umsetzung formatierung::Anzeige für Ausleihfehler {
+    funktion formatierung(&selbst, f: &veränderlich formatierung::Formatierer) -> formatierung::Ergebnis {
+        vergleiche selbst {
+            Ausleihfehler::Unbekannt(nr) => schreiben!(f, "ein Buch mit der Nummer {} gibt es nicht", nr.0),
+            Ausleihfehler::SchonVerliehen { titel, an } => schreiben!(f, "„{titel}“ ist schon an {an} verliehen"),
+            Ausleihfehler::NichtVerliehen(titel) => schreiben!(f, "„{titel}“ war gar nicht verliehen"),
+            Ausleihfehler::ZuVieleBücher { leser } => schreiben!(f, "{leser} hat schon {GRENZE} Bücher"),
+        }
+    }
+}
+
+umsetzung Fehlertyp für Ausleihfehler {}
+
+#[ableiten(Vorgabe)]
+struktur Bibliothek {
+    bücher: Baumtabelle<BuchNr, Buch>,
+    letzte_nr: n32,
+}
+
+umsetzung Bibliothek {
+    funktion aufnehmen(&veränderlich selbst, titel: &'statisch text, autor: &'statisch text, jahr: n16, gattung: Gattung) -> BuchNr {
+        selbst.letzte_nr += 1;
+        sei nr = BuchNr(selbst.letzte_nr);
+        selbst.bücher.einfügen(nr, Buch { nr, titel, autor, jahr, gattung, ausgeliehen_an: Nichts });
+        nr
+    }
+
+    /// Alle Bücher, die `leser` gerade ausgeliehen hat.
+    funktion ausgeliehen_von<'a>(&'a selbst, leser: &'a text) -> umsetzung Durchlauf<Element = &'a Buch> + 'a {
+        selbst.bücher.werte().filtern(verschiebe |b| b.ausgeliehen_an.als_referenz().ist_etwas_und(|an| an == leser))
+    }
+
+    funktion ausleihen(&veränderlich selbst, nr: BuchNr, leser: &text) -> Ergebnis<&'statisch text, Ausleihfehler> {
+        sei schon = selbst.ausgeliehen_von(leser).zählen();
+        sei buch = selbst.bücher.hole_veränderlich(&nr).gut_oder(Ausleihfehler::Unbekannt(nr))?;
+        wenn sei Etwas(an) = &buch.ausgeliehen_an {
+            zurück Fehler(Ausleihfehler::SchonVerliehen { titel: buch.titel, an: an.klonen() });
+        }
+        wenn schon >= GRENZE {
+            zurück Fehler(Ausleihfehler::ZuVieleBücher { leser: leser.zu_zeichenkette() });
+        }
+        buch.ausgeliehen_an = Etwas(leser.zu_zeichenkette());
+        Gut(buch.titel)
+    }
+
+    funktion zurückgeben(&veränderlich selbst, nr: BuchNr) -> Ergebnis<Zeichenkette, Ausleihfehler> {
+        sei buch = selbst.bücher.hole_veränderlich(&nr).gut_oder(Ausleihfehler::Unbekannt(nr))?;
+        buch.ausgeliehen_an.nehmen().gut_oder(Ausleihfehler::NichtVerliehen(buch.titel))
+    }
+
+    /// Sucht ohne Rücksicht auf Groß- und Kleinschreibung in Titel und Autor.
+    funktion suche(&selbst, wort: &text) -> Vektor<&Buch> {
+        sei wort = wort.in_kleinbuchstaben();
+        selbst
+            .bücher
+            .werte()
+            .filtern(|b| b.titel.in_kleinbuchstaben().enthält(&wort) || b.autor.in_kleinbuchstaben().enthält(&wort))
+            .sammeln()
+    }
+}
+
+/// Zeigt das Ergebnis einer Aktion, ob Erfolg oder Fehler.
+funktion melde<T: formatierung::Diagnose>(aktion: &text, ergebnis: Ergebnis<T, Ausleihfehler>) {
+    vergleiche ergebnis {
+        Gut(wert) => zeilenausgabe!("  ✓ {aktion:<34} {wert:?}"),
+        Fehler(fehler) => zeilenausgabe!("  ✗ {aktion:<34} {fehler}"),
+    }
+}
+
+funktion haupt() -> Ergebnis<(), Schachtel<dynamisch Fehlertyp>> {
+    sei veränderlich bib = Bibliothek::vorgabe();
+    sei verwandlung = bib.aufnehmen("Die Verwandlung", "Franz Kafka", 1915, Gattung::Roman);
+    sei prozess = bib.aufnehmen("Der Process", "Franz Kafka", 1925, Gattung::Roman);
+    sei effi = bib.aufnehmen("Effi Briest", "Theodor Fontane", 1896, Gattung::Roman);
+    sei zauberberg = bib.aufnehmen("Der Zauberberg", "Thomas Mann", 1924, Gattung::Roman);
+    bib.aufnehmen("Buddenbrooks", "Thomas Mann", 1901, Gattung::Roman);
+    sei faust = bib.aufnehmen("Faust", "Johann W. Goethe", 1808, Gattung::Drama);
+    bib.aufnehmen("Die Leiden des jungen Werthers", "Johann W. Goethe", 1774, Gattung::Roman);
+    bib.aufnehmen("Buch der Lieder", "Heinrich Heine", 1827, Gattung::Lyrik);
+    bib.aufnehmen("Duineser Elegien", "Rainer Maria Rilke", 1923, Gattung::Lyrik);
+    bib.aufnehmen("Kritik der reinen Vernunft", "Immanuel Kant", 1781, Gattung::Sachbuch);
+
+    zeilenausgabe!("Ausleihen und Rückgaben:");
+    melde("Anna leiht „Die Verwandlung“", bib.ausleihen(verwandlung, "Anna"));
+    melde("Anna leiht „Der Zauberberg“", bib.ausleihen(zauberberg, "Anna"));
+    melde("Anna leiht „Faust“", bib.ausleihen(faust, "Anna"));
+    melde("Ben leiht „Die Verwandlung“", bib.ausleihen(verwandlung, "Ben"));
+    melde("Rückgabe „Die Verwandlung“", bib.zurückgeben(verwandlung));
+    melde("Rückgabe „Die Verwandlung“", bib.zurückgeben(verwandlung));
+    melde("Ben leiht Buch Nr. 99", bib.ausleihen(BuchNr(99), "Ben"));
+    melde("Ben leiht „Die Verwandlung“", bib.ausleihen(verwandlung, "Ben"));
+    melde("Ben leiht „Effi Briest“", bib.ausleihen(effi, "Ben"));
+
+    zeilenausgabe!("\nBestand:");
+    für buch in bib.bücher.werte() {
+        zeilenausgabe!("{buch}");
+    }
+
+    zeilenausgabe!("\nSuche nach „mann“:");
+    für buch in bib.suche("mann") {
+        zeilenausgabe!("{buch}");
+    }
+
+    zeilenausgabe!("\nNach Gattung:");
+    sei veränderlich nach_gattung: Baumtabelle<Gattung, Vektor<&text>> = Baumtabelle::neu();
+    für buch in bib.bücher.werte() {
+        nach_gattung.eintrag(buch.gattung).oder_vorgabe().hinzufügen(buch.titel);
+    }
+    für (gattung, titel) in &nach_gattung {
+        zeilenausgabe!("  {:<9} {}", formatieren!("{gattung:?}"), titel.verbinden(", "));
+    }
+
+    sei ältestes = bib.bücher.werte().min_nach_schlüssel(|b| b.jahr).auspacken();
+    sei mittel = bib.bücher.werte().abbilden(|b| b.jahr als k64).summe::<k64>() / bib.bücher.länge() als k64;
+    sei verliehen = bib.bücher.werte().filtern(|b| b.ausgeliehen_an.ist_etwas()).zählen();
+    zeilenausgabe!("\nÄltestes Buch: „{}“ ({})", ältestes.titel, ältestes.jahr);
+    zeilenausgabe!("Mittleres Erscheinungsjahr: {mittel:.1}");
+    zeilenausgabe!("Verliehen: {verliehen} von {}", bib.bücher.länge());
+
+    // `?` wandelt den Ausleihfehler in eine Schachtel<dynamisch Fehlertyp> um
+    bib.ausleihen(prozess, "Clara")?;
+    bib.ausleihen(prozess, "David")?;
+    zeilenausgabe!("wird nicht erreicht");
+    Gut(())
+}

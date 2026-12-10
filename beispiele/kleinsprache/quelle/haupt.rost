@@ -1,0 +1,266 @@
+// Eine kleine Rechensprache mit Variablen, in drei Stufen:
+//   1. Zerlegen:  "2 * (x + 1)" → [Zahl(2), Operator('*'), KlammerAuf, …]
+//   2. Parsen:    Symbole → Ausdrucksbaum, mit Operatorrangfolge
+//   3. Auswerten: Ausdrucksbaum → Zahl
+// Fehler kommen mit der Spalte, an der sie auftreten.
+
+benutze standard::formatierung;
+benutze standard::sammlungen::Streutabelle;
+
+konstante PROGRAMM: &text = "\
+sei breite = 3
+sei höhe = 4.5
+breite * höhe
+sei fläche = breite * höhe / 2
+fläche ^ 2 - 1
+-2 ^ 2
+2 ^ 3 ^ 2
+(1 + 2) * (3 + 4) % 5
+tiefe * 2
+10 / (breite - 3)
+2 * (3 + 4
+7 $ 3
+sei = 5";
+
+// ---------------------------------------------------------------- Zerlegen
+
+#[ableiten(Diagnose, Klonbar, TeilweiseGleichwertig)]
+aufzählung Symbol {
+    Zahl(k64),
+    Wort(Zeichenkette),
+    Operator(zeichen),
+    KlammerAuf,
+    KlammerZu,
+    Gleich,
+}
+
+#[ableiten(Diagnose, Klonbar)]
+struktur Fundstelle {
+    symbol: Symbol,
+    spalte: ngröße,
+}
+
+#[ableiten(Diagnose)]
+aufzählung Sprachfehler {
+    UnbekanntesZeichen { wert: zeichen, spalte: ngröße },
+    Erwartet { was: &'statisch text, spalte: ngröße },
+    UnbekannteVariable(Zeichenkette),
+    DurchNull,
+}
+
+umsetzung Sprachfehler {
+    funktion spalte(&selbst) -> Vielleicht<ngröße> {
+        vergleiche selbst {
+            Sprachfehler::UnbekanntesZeichen { spalte, .. } | Sprachfehler::Erwartet { spalte, .. } => Etwas(*spalte),
+            _ => Nichts,
+        }
+    }
+}
+
+umsetzung formatierung::Anzeige für Sprachfehler {
+    funktion formatierung(&selbst, f: &veränderlich formatierung::Formatierer) -> formatierung::Ergebnis {
+        vergleiche selbst {
+            Sprachfehler::UnbekanntesZeichen { wert, .. } => schreiben!(f, "unbekanntes Zeichen `{wert}`"),
+            Sprachfehler::Erwartet { was, .. } => schreiben!(f, "erwartet: {was}"),
+            Sprachfehler::UnbekannteVariable(name) => schreiben!(f, "die Variable `{name}` gibt es nicht"),
+            Sprachfehler::DurchNull => schreiben!(f, "Division durch null"),
+        }
+    }
+}
+
+funktion zerlege(zeile: &text) -> Ergebnis<Vektor<Fundstelle>, Sprachfehler> {
+    sei veränderlich symbole = Vektor::neu();
+    sei veränderlich eingabe = zeile.zeichenfolge().nummerieren().vorschaubar();
+    solange sei Etwas(&(index, z)) = eingabe.vorschauen() {
+        sei spalte = index + 1;
+        sei symbol = wenn z.ist_leerraum() {
+            eingabe.nächstes();
+            weiter;
+        } sonst wenn z.ist_ascii_ziffer() {
+            sei veränderlich text = Zeichenkette::neu();
+            solange sei Etwas(&(_, z)) = eingabe.vorschauen() {
+                wenn !(z.ist_ascii_ziffer() || z == '.') {
+                    abbrechen;
+                }
+                text.hinzufügen(z);
+                eingabe.nächstes();
+            }
+            Symbol::Zahl(text.zerlegen().fehler_abbilden(|_| Sprachfehler::Erwartet { was: "eine Zahl", spalte })?)
+        } sonst wenn z.ist_buchstabe() || z == '_' {
+            sei veränderlich wort = Zeichenkette::neu();
+            solange sei Etwas(&(_, z)) = eingabe.vorschauen() {
+                wenn !(z.ist_alphanumerisch() || z == '_') {
+                    abbrechen;
+                }
+                wort.hinzufügen(z);
+                eingabe.nächstes();
+            }
+            Symbol::Wort(wort)
+        } sonst {
+            eingabe.nächstes();
+            vergleiche z {
+                '+' | '-' | '*' | '/' | '%' | '^' => Symbol::Operator(z),
+                '(' => Symbol::KlammerAuf,
+                ')' => Symbol::KlammerZu,
+                '=' => Symbol::Gleich,
+                _ => zurück Fehler(Sprachfehler::UnbekanntesZeichen { wert: z, spalte }),
+            }
+        };
+        symbole.hinzufügen(Fundstelle { symbol, spalte });
+    }
+    Gut(symbole)
+}
+
+// ---------------------------------------------------------------- Parsen
+
+#[ableiten(Diagnose)]
+aufzählung Ausdruck {
+    Zahl(k64),
+    Variable(Zeichenkette),
+    Negation(Schachtel<Ausdruck>),
+    Rechnung(Schachtel<Ausdruck>, zeichen, Schachtel<Ausdruck>),
+}
+
+/// Rang und Bindungsrichtung eines Operators: `^` bindet am stärksten und von rechts.
+funktion rang(operator: zeichen) -> (n8, wahrheitswert) {
+    vergleiche operator {
+        '+' | '-' => (1, falsch),
+        '*' | '/' | '%' => (2, falsch),
+        _ => (3, wahr),
+    }
+}
+
+struktur Parser {
+    symbole: Vektor<Fundstelle>,
+    position: ngröße,
+    ende: ngröße,
+}
+
+umsetzung Parser {
+    funktion neu(symbole: Vektor<Fundstelle>, zeilenlänge: ngröße) -> Parser {
+        Parser { symbole, position: 0, ende: zeilenlänge + 1 }
+    }
+
+    funktion aktuell(&selbst) -> Vielleicht<&Symbol> {
+        selbst.symbole.hole(selbst.position).abbilden(|f| &f.symbol)
+    }
+
+    funktion spalte(&selbst) -> ngröße {
+        selbst.symbole.hole(selbst.position).abbilden(|f| f.spalte).auspacken_oder(selbst.ende)
+    }
+
+    funktion erwarte_ende(&selbst) -> Ergebnis<(), Sprachfehler> {
+        vergleiche selbst.aktuell() {
+            Nichts => Gut(()),
+            Etwas(_) => Fehler(Sprachfehler::Erwartet { was: "das Zeilenende", spalte: selbst.spalte() }),
+        }
+    }
+
+    /// Liest einen Ausdruck, dessen Operatoren mindestens den Rang `mindestens` haben.
+    funktion ausdruck(&veränderlich selbst, mindestens: n8) -> Ergebnis<Ausdruck, Sprachfehler> {
+        sei veränderlich links = selbst.einheit()?;
+        solange sei Etwas(&Symbol::Operator(operator)) = selbst.aktuell() {
+            sei (r, von_rechts) = rang(operator);
+            wenn r < mindestens {
+                abbrechen;
+            }
+            selbst.position += 1;
+            sei rechts = selbst.ausdruck(wenn von_rechts { r } sonst { r + 1 })?;
+            links = Ausdruck::Rechnung(Schachtel::neu(links), operator, Schachtel::neu(rechts));
+        }
+        Gut(links)
+    }
+
+    funktion einheit(&veränderlich selbst) -> Ergebnis<Ausdruck, Sprachfehler> {
+        sei spalte = selbst.spalte();
+        sei symbol = selbst.aktuell().geklont();
+        selbst.position += 1;
+        vergleiche symbol {
+            Etwas(Symbol::Zahl(z)) => Gut(Ausdruck::Zahl(z)),
+            Etwas(Symbol::Wort(w)) => Gut(Ausdruck::Variable(w)),
+            Etwas(Symbol::Operator('-')) => Gut(Ausdruck::Negation(Schachtel::neu(selbst.ausdruck(3)?))),
+            Etwas(Symbol::KlammerAuf) => {
+                sei innen = selbst.ausdruck(1)?;
+                wenn selbst.aktuell() != Etwas(&Symbol::KlammerZu) {
+                    zurück Fehler(Sprachfehler::Erwartet { was: "`)`", spalte: selbst.spalte() });
+                }
+                selbst.position += 1;
+                Gut(innen)
+            }
+            _ => Fehler(Sprachfehler::Erwartet { was: "eine Zahl, ein Name oder `(`", spalte }),
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Auswerten
+
+typ Variablen = Streutabelle<Zeichenkette, k64>;
+
+funktion auswerten(ausdruck: &Ausdruck, variablen: &Variablen) -> Ergebnis<k64, Sprachfehler> {
+    Gut(vergleiche ausdruck {
+        Ausdruck::Zahl(z) => *z,
+        Ausdruck::Variable(name) => *variablen.hole(name).gut_oder_sonst(|| Sprachfehler::UnbekannteVariable(name.klonen()))?,
+        Ausdruck::Negation(innen) => -auswerten(innen, variablen)?,
+        Ausdruck::Rechnung(links, operator, rechts) => {
+            sei a = auswerten(links, variablen)?;
+            sei b = auswerten(rechts, variablen)?;
+            vergleiche operator {
+                '+' => a + b,
+                '-' => a - b,
+                '*' => a * b,
+                '/' | '%' wenn b == 0.0 => zurück Fehler(Sprachfehler::DurchNull),
+                '/' => a / b,
+                '%' => a % b,
+                '^' => a.potenz_k(b),
+                _ => unerreichbar!(),
+            }
+        }
+    })
+}
+
+/// Führt eine Zeile aus: `sei name = ausdruck` legt eine Variable an, sonst wird der Wert gezeigt.
+funktion führe_aus(zeile: &text, variablen: &veränderlich Variablen) -> Ergebnis<Zeichenkette, Sprachfehler> {
+    sei symbole = zerlege(zeile)?;
+    sei zuweisung = passt!(symbole.erstes(), Etwas(Fundstelle { symbol: Symbol::Wort(w), .. }) wenn w == "sei");
+    sei veränderlich parser = Parser::neu(symbole, zeile.zeichenfolge().zählen());
+    wenn zuweisung {
+        parser.position = 1;
+        sei name = vergleiche parser.aktuell() {
+            Etwas(Symbol::Wort(w)) => w.klonen(),
+            _ => zurück Fehler(Sprachfehler::Erwartet { was: "ein Name", spalte: parser.spalte() }),
+        };
+        parser.position += 1;
+        wenn parser.aktuell() != Etwas(&Symbol::Gleich) {
+            zurück Fehler(Sprachfehler::Erwartet { was: "`=`", spalte: parser.spalte() });
+        }
+        parser.position += 1;
+        sei baum = parser.ausdruck(1)?;
+        parser.erwarte_ende()?;
+        sei wert = auswerten(&baum, variablen)?;
+        variablen.einfügen(name.klonen(), wert);
+        Gut(formatieren!("{name} ← {wert}"))
+    } sonst {
+        sei baum = parser.ausdruck(1)?;
+        parser.erwarte_ende()?;
+        Gut(formatieren!("= {}", auswerten(&baum, variablen)?))
+    }
+}
+
+funktion haupt() {
+    sei veränderlich variablen = Variablen::neu();
+    für zeile in PROGRAMM.zeilen() {
+        zeilenausgabe!("> {zeile}");
+        vergleiche führe_aus(zeile, &veränderlich variablen) {
+            Gut(text) => zeilenausgabe!("  {text}"),
+            Fehler(fehler) => {
+                wenn sei Etwas(spalte) = fehler.spalte() {
+                    zeilenausgabe!("  {}^", " ".wiederholen(spalte - 1));
+                }
+                zeilenausgabe!("  Fehler: {fehler}");
+            }
+        }
+    }
+
+    sei veränderlich parser = Parser::neu(zerlege("-a + 2 * b").auspacken(), 10);
+    zeilenausgabe!("\nAusdrucksbaum von `-a + 2 * b`:\n{:#?}", parser.ausdruck(1).auspacken());
+}

@@ -1,0 +1,145 @@
+// Matrizen mit überladenen Operatoren: `a + b`, `a * b`, `m[(zeile, spalte)]`.
+// Der Elementtyp ist generisch, dieselbe Umsetzung rechnet mit g64 und k64.
+
+benutze standard::formatierung;
+benutze standard::operatoren::{Addition, Index, IndexVeränderlich, Multiplikation};
+
+/// Was ein Element können muss: kopieren, addieren, multiplizieren, und es
+/// braucht eine Null (`Vorgabe`) und eine Eins (`Von<n8>`).
+merkmal Zahlartig: Kopierbar + Vorgabe + Von<n8> + Addition<Ausgabe = Selbst> + Multiplikation<Ausgabe = Selbst> {}
+umsetzung<T> Zahlartig für T wobei T: Kopierbar + Vorgabe + Von<n8> + Addition<Ausgabe = T> + Multiplikation<Ausgabe = T> {}
+
+#[ableiten(Diagnose, Klonbar, TeilweiseGleichwertig)]
+struktur Matrix<T> {
+    zeilen: ngröße,
+    spalten: ngröße,
+    werte: Vektor<T>,
+}
+
+umsetzung<T: Zahlartig> Matrix<T> {
+    funktion null(zeilen: ngröße, spalten: ngröße) -> Selbst {
+        Matrix { zeilen, spalten, werte: vektor![T::vorgabe(); zeilen * spalten] }
+    }
+
+    funktion einheit(n: ngröße) -> Selbst {
+        sei veränderlich m = Selbst::null(n, n);
+        für i in 0..n {
+            m[(i, i)] = T::von(1);
+        }
+        m
+    }
+
+    funktion aus_zeilen<konstante Z: ngröße, konstante S: ngröße>(zeilen: [[T; S]; Z]) -> Selbst {
+        Matrix { zeilen: Z, spalten: S, werte: zeilen.in_durchlauf().abflachen().sammeln() }
+    }
+
+    funktion transponiert(&selbst) -> Selbst {
+        sei veränderlich t = Selbst::null(selbst.spalten, selbst.zeilen);
+        für z in 0..selbst.zeilen {
+            für s in 0..selbst.spalten {
+                t[(s, z)] = selbst[(z, s)];
+            }
+        }
+        t
+    }
+
+    /// Potenz durch wiederholtes Quadrieren: braucht nur log₂(n) Multiplikationen.
+    funktion potenz(&selbst, veränderlich n: n32) -> Selbst {
+        behaupten_gleich!(selbst.zeilen, selbst.spalten, "nur quadratische Matrizen haben Potenzen");
+        sei veränderlich ergebnis = Selbst::einheit(selbst.zeilen);
+        sei veränderlich basis = selbst.klonen();
+        solange n > 0 {
+            wenn n % 2 == 1 {
+                ergebnis = &ergebnis * &basis;
+            }
+            n /= 2;
+            wenn n > 0 {
+                basis = &basis * &basis; // nach dem letzten Schritt nicht mehr: das könnte überlaufen
+            }
+        }
+        ergebnis
+    }
+}
+
+umsetzung<T> Index<(ngröße, ngröße)> für Matrix<T> {
+    typ Ausgabe = T;
+    funktion index(&selbst, (zeile, spalte): (ngröße, ngröße)) -> &T {
+        &selbst.werte[zeile * selbst.spalten + spalte]
+    }
+}
+
+umsetzung<T> IndexVeränderlich<(ngröße, ngröße)> für Matrix<T> {
+    funktion index_veränderlich(&veränderlich selbst, (zeile, spalte): (ngröße, ngröße)) -> &veränderlich T {
+        &veränderlich selbst.werte[zeile * selbst.spalten + spalte]
+    }
+}
+
+umsetzung<T: Zahlartig> Addition für &Matrix<T> {
+    typ Ausgabe = Matrix<T>;
+    funktion addieren(selbst, rechts: Selbst) -> Matrix<T> {
+        behaupten!((selbst.zeilen, selbst.spalten) == (rechts.zeilen, rechts.spalten), "Größen passen nicht");
+        sei werte = selbst.werte.durchlaufen().verzahnen(&rechts.werte).abbilden(|(&a, &b)| a + b).sammeln();
+        Matrix { zeilen: selbst.zeilen, spalten: selbst.spalten, werte }
+    }
+}
+
+umsetzung<T: Zahlartig> Multiplikation für &Matrix<T> {
+    typ Ausgabe = Matrix<T>;
+    funktion multiplizieren(selbst, rechts: Selbst) -> Matrix<T> {
+        behaupten_gleich!(selbst.spalten, rechts.zeilen, "Spalten links müssen Zeilen rechts entsprechen");
+        sei veränderlich produkt = Matrix::null(selbst.zeilen, rechts.spalten);
+        für z in 0..selbst.zeilen {
+            für s in 0..rechts.spalten {
+                produkt[(z, s)] = (0..selbst.spalten).falten(T::vorgabe(), |summe, k| summe + selbst[(z, k)] * rechts[(k, s)]);
+            }
+        }
+        produkt
+    }
+}
+
+umsetzung<T: formatierung::Anzeige> formatierung::Anzeige für Matrix<T> {
+    funktion formatierung(&selbst, f: &veränderlich formatierung::Formatierer) -> formatierung::Ergebnis {
+        // gibt der Aufruf eine Genauigkeit vor ({:.2}), gilt sie für jedes Element
+        sei texte: Vektor<Zeichenkette> = selbst
+            .werte
+            .durchlaufen()
+            .abbilden(|w| vergleiche f.genauigkeit() {
+                Etwas(g) => formatieren!("{w:.g$}"),
+                Nichts => formatieren!("{w}"),
+            })
+            .sammeln();
+        sei breite = texte.durchlaufen().abbilden(|t| t.zeichenfolge().zählen()).max().auspacken_oder(0);
+        für zeile in texte.stücke(selbst.spalten) {
+            sei zellen: Vektor<Zeichenkette> = zeile.durchlaufen().abbilden(|t| formatieren!("{t:>breite$}")).sammeln();
+            zeile_schreiben!(f, "│ {} │", zellen.verbinden("  "))?;
+        }
+        Gut(())
+    }
+}
+
+funktion haupt() {
+    sei a = Matrix::<g64>::aus_zeilen([[1, 2, 3], [4, 5, 6]]);
+    sei b = Matrix::aus_zeilen([[7, 8], [9, 10], [11, 12]]);
+    zeilenausgabe!("A =\n{a}");
+    zeilenausgabe!("B =\n{b}");
+    zeilenausgabe!("A · B =\n{}", &a * &b);
+    zeilenausgabe!("B · A =\n{}", &b * &a);
+    zeilenausgabe!("A + A =\n{}", &a + &a);
+    zeilenausgabe!("Aᵀ =\n{}", a.transponiert());
+    zeilenausgabe!("(A · B)ᵀ = Bᵀ · Aᵀ: {}", (&a * &b).transponiert() == &b.transponiert() * &a.transponiert());
+    zeilenausgabe!("E · A = A: {}\n", &Matrix::einheit(2) * &a == a);
+
+    // Fibonacci-Zahlen als Matrixpotenz: [[1, 1], [1, 0]]ⁿ enthält f(n+1), f(n), f(n−1)
+    sei fib = Matrix::<g64>::aus_zeilen([[1, 1], [1, 0]]);
+    für n in [10, 50, 90] {
+        zeilenausgabe!("f({n}) = {}", fib.potenz(n)[(0, 1)]);
+    }
+
+    // eine Drehung um 30° dreimal hintereinander ist eine Drehung um 90°
+    sei (sinus, kosinus) = 30.0k64.zu_bogenmaß().sinus_kosinus();
+    sei drehung = Matrix::aus_zeilen([[kosinus, -sinus], [sinus, kosinus]]);
+    zeilenausgabe!("\nDrehung um 30°:\n{drehung:.3}");
+    zeilenausgabe!("dreimal angewandt:\n{:.3}", drehung.potenz(3));
+    sei punkt = Matrix::aus_zeilen([[1.0], [0.0]]);
+    zeilenausgabe!("(1, 0) um 90° gedreht:\n{:.3}", &drehung.potenz(3) * &punkt);
+}

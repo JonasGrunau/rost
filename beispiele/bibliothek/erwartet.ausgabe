@@ -1,0 +1,39 @@
+Ausleihen und Rückgaben:
+  ✓ Anna leiht „Die Verwandlung“       "Die Verwandlung"
+  ✓ Anna leiht „Der Zauberberg“        "Der Zauberberg"
+  ✗ Anna leiht „Faust“                 Anna hat schon 2 Bücher
+  ✗ Ben leiht „Die Verwandlung“        „Die Verwandlung“ ist schon an Anna verliehen
+  ✓ Rückgabe „Die Verwandlung“         "Anna"
+  ✗ Rückgabe „Die Verwandlung“         „Die Verwandlung“ war gar nicht verliehen
+  ✗ Ben leiht Buch Nr. 99              ein Buch mit der Nummer 99 gibt es nicht
+  ✓ Ben leiht „Die Verwandlung“        "Die Verwandlung"
+  ✓ Ben leiht „Effi Briest“            "Effi Briest"
+
+Bestand:
+  1  Die Verwandlung                  Franz Kafka          1915  → Ben
+  2  Der Process                      Franz Kafka          1925
+  3  Effi Briest                      Theodor Fontane      1896  → Ben
+  4  Der Zauberberg                   Thomas Mann          1924  → Anna
+  5  Buddenbrooks                     Thomas Mann          1901
+  6  Faust                            Johann W. Goethe     1808
+  7  Die Leiden des jungen Werthers   Johann W. Goethe     1774
+  8  Buch der Lieder                  Heinrich Heine       1827
+  9  Duineser Elegien                 Rainer Maria Rilke   1923
+ 10  Kritik der reinen Vernunft       Immanuel Kant        1781
+
+Suche nach „mann“:
+  4  Der Zauberberg                   Thomas Mann          1924  → Anna
+  5  Buddenbrooks                     Thomas Mann          1901
+
+Nach Gattung:
+  Roman     Die Verwandlung, Der Process, Effi Briest, Der Zauberberg, Buddenbrooks, Die Leiden des jungen Werthers
+  Drama     Faust
+  Lyrik     Buch der Lieder, Duineser Elegien
+  Sachbuch  Kritik der reinen Vernunft
+
+Ältestes Buch: „Die Leiden des jungen Werthers“ (1774)
+Mittleres Erscheinungsjahr: 1867.4
+Verliehen: 3 von 10
+--- Fehlerausgabe ---
+Fehler: SchonVerliehen { titel: "Der Process", an: "Clara" }
+--- Ausgangscode: 1 ---

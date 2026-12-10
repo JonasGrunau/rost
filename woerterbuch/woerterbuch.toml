@@ -134,6 +134,8 @@
 "Verzahnung" = "Zip"
 "Vorschaubar" = "Peekable"
 "Unmöglich" = "Infallible"
+"Halde" = "BinaryHeap"
+"Umgekehrt" = "Reverse"
 
 [merkmale]
 "Diagnose" = "Debug"
@@ -188,6 +190,7 @@
 "Summe" = "Sum"
 "Produkt" = "Product"
 "Erweitern" = "Extend"
+"IndexVeränderlich" = "IndexMut"
 
 [varianten]
 "Etwas" = "Some"
@@ -454,6 +457,22 @@
 "größe_von" = "size_of"
 "typ_name" = "type_name"
 "entzahnen" = "unzip"
+"index_veränderlich" = "index_mut"
+"sinus" = "sin"
+"kosinus" = "cos"
+"tangens" = "tan"
+"sinus_kosinus" = "sin_cos"
+"arkussinus" = "asin"
+"arkuskosinus" = "acos"
+"arkustangens" = "atan"
+"arkustangens2" = "atan2"
+"zu_bogenmaß" = "to_radians"
+"zu_grad" = "to_degrees"
+"hypotenuse" = "hypot"
+"logarithmus_n" = "ln"
+"logarithmus_10" = "log10"
+"exponential" = "exp"
+"genauigkeit" = "precision"
 
 [module]
 "standard" = "std"

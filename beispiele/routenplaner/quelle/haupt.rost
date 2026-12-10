@@ -1,0 +1,122 @@
+// Kürzeste Wege zwischen deutschen Städten mit dem Algorithmus von Dijkstra.
+// Die Entfernungen sind ungefähre Straßenkilometer.
+
+benutze standard::sammlungen::{Baumtabelle, Halde};
+benutze standard::vergleich::Umgekehrt;
+
+konstante STRECKEN: [(&text, &text, n32); 28] = [
+    ("Hamburg", "Bremen", 125),
+    ("Hamburg", "Hannover", 150),
+    ("Hamburg", "Berlin", 290),
+    ("Bremen", "Hannover", 125),
+    ("Bremen", "Dortmund", 235),
+    ("Hannover", "Magdeburg", 150),
+    ("Hannover", "Kassel", 165),
+    ("Hannover", "Dortmund", 210),
+    ("Magdeburg", "Berlin", 160),
+    ("Magdeburg", "Leipzig", 125),
+    ("Berlin", "Leipzig", 190),
+    ("Berlin", "Dresden", 195),
+    ("Leipzig", "Dresden", 115),
+    ("Leipzig", "Erfurt", 145),
+    ("Leipzig", "Nürnberg", 280),
+    ("Dresden", "Nürnberg", 315),
+    ("Dortmund", "Köln", 95),
+    ("Dortmund", "Kassel", 160),
+    ("Köln", "Frankfurt", 190),
+    ("Köln", "Stuttgart", 370),
+    ("Kassel", "Frankfurt", 195),
+    ("Kassel", "Erfurt", 150),
+    ("Erfurt", "Nürnberg", 225),
+    ("Frankfurt", "Nürnberg", 225),
+    ("Frankfurt", "Stuttgart", 205),
+    ("Stuttgart", "München", 230),
+    ("Nürnberg", "München", 170),
+    ("Hamburg", "Kiel", 95),
+];
+
+struktur Karte<'a> {
+    nachbarn: Baumtabelle<&'a text, Vektor<(&'a text, n32)>>,
+}
+
+struktur Weg<'a> {
+    kilometer: n32,
+    stationen: Vektor<&'a text>,
+}
+
+umsetzung<'a> Karte<'a> {
+    funktion neu(strecken: &[(&'a text, &'a text, n32)]) -> Selbst {
+        sei veränderlich nachbarn: Baumtabelle<&'a text, Vektor<(&'a text, n32)>> = Baumtabelle::neu();
+        für &(a, b, km) in strecken {
+            nachbarn.eintrag(a).oder_vorgabe().hinzufügen((b, km));
+            nachbarn.eintrag(b).oder_vorgabe().hinzufügen((a, km));
+        }
+        Karte { nachbarn }
+    }
+
+    /// Dijkstra: immer den nächstgelegenen offenen Ort abschließen.
+    funktion kürzester_weg(&selbst, start: &'a text, ziel: &'a text) -> Vielleicht<Weg<'a>> {
+        sei veränderlich abstand: Baumtabelle<&'a text, n32> = Baumtabelle::neu();
+        sei veränderlich vorgänger: Baumtabelle<&'a text, &'a text> = Baumtabelle::neu();
+        // `Halde` gibt das größte Element zuerst heraus; `Umgekehrt` dreht die Ordnung um
+        sei veränderlich offen = Halde::neu();
+        abstand.einfügen(start, 0);
+        offen.hinzufügen(Umgekehrt((0, start)));
+
+        solange sei Etwas(Umgekehrt((km, ort))) = offen.entnehmen() {
+            wenn ort == ziel {
+                sei veränderlich stationen = vektor![ziel];
+                sei veränderlich aktuell = ziel;
+                solange sei Etwas(&davor) = vorgänger.hole(aktuell) {
+                    stationen.hinzufügen(davor);
+                    aktuell = davor;
+                }
+                stationen.umdrehen();
+                zurück Etwas(Weg { kilometer: km, stationen });
+            }
+            wenn km > abstand[ort] {
+                weiter; // veralteter Eintrag, es gibt schon einen kürzeren Weg
+            }
+            für &(nachbar, länge) in selbst.nachbarn.hole(ort).in_durchlauf().abflachen() {
+                sei neu = km + länge;
+                sei kürzer = vergleiche abstand.hole(nachbar) {
+                    Etwas(&bisher) => neu < bisher,
+                    Nichts => wahr,
+                };
+                wenn kürzer {
+                    abstand.einfügen(nachbar, neu);
+                    vorgänger.einfügen(nachbar, ort);
+                    offen.hinzufügen(Umgekehrt((neu, nachbar)));
+                }
+            }
+        }
+        Nichts
+    }
+
+    funktion städte(&selbst) -> umsetzung Durchlauf<Element = &'a text> + '_ {
+        selbst.nachbarn.schlüssel().kopiert()
+    }
+}
+
+funktion haupt() {
+    sei karte = Karte::neu(&STRECKEN);
+    zeilenausgabe!("{} Städte, {} Strecken\n", karte.städte().zählen(), STRECKEN.länge());
+
+    für (von, nach) in [("Kiel", "München"), ("Köln", "Dresden"), ("Bremen", "Leipzig"), ("Berlin", "Berlin"), ("Hamburg", "Atlantis")] {
+        vergleiche karte.kürzester_weg(von, nach) {
+            Etwas(weg) => {
+                zeilenausgabe!("{von} → {nach}: {} km", weg.kilometer);
+                zeilenausgabe!("    {}", weg.stationen.verbinden(" – "));
+            }
+            Nichts => zeilenausgabe!("{von} → {nach}: kein Weg gefunden"),
+        }
+    }
+
+    // die am weitesten von Kassel entfernte Stadt
+    sei (stadt, km) = karte
+        .städte()
+        .filtern_abbilden(|s| karte.kürzester_weg("Kassel", s).abbilden(|w| (s, w.kilometer)))
+        .max_nach_schlüssel(|&(_, km)| km)
+        .auspacken();
+    zeilenausgabe!("\nAm weitesten von Kassel entfernt: {stadt} ({km} km)");
+}

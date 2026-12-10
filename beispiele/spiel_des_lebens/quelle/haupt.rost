@@ -1,0 +1,142 @@
+// Conways Spiel des Lebens auf einem Torus: Was rechts hinausläuft, kommt
+// links wieder herein. Eine lebende Zelle überlebt mit zwei oder drei
+// lebenden Nachbarn, eine tote Zelle wird mit genau drei Nachbarn geboren.
+
+benutze standard::formatierung;
+
+#[ableiten(Klonbar, TeilweiseGleichwertig)]
+struktur Welt {
+    zellen: Vektor<wahrheitswert>,
+    breite: ngröße,
+    höhe: ngröße,
+}
+
+umsetzung Welt {
+    /// Liest ein Muster aus `#` (lebt) und `.` (tot).
+    funktion aus_muster(muster: &text) -> Welt {
+        sei zeilen: Vektor<&text> = muster.zeilen().abbilden(|z| z.trimmen()).filtern(|z| !z.ist_leer()).sammeln();
+        sei höhe = zeilen.länge();
+        sei breite = zeilen.durchlaufen().abbilden(|z| z.zeichenfolge().zählen()).max().auspacken_oder(0);
+        sei veränderlich zellen = vektor![falsch; breite * höhe];
+        für (y, zeile) in zeilen.durchlaufen().nummerieren() {
+            für (x, z) in zeile.zeichenfolge().nummerieren() {
+                zellen[y * breite + x] = z == '#';
+            }
+        }
+        Welt { zellen, breite, höhe }
+    }
+
+    funktion lebt(&selbst, x: ngröße, y: ngröße) -> wahrheitswert {
+        selbst.zellen[y * selbst.breite + x]
+    }
+
+    funktion lebende_nachbarn(&selbst, x: ngröße, y: ngröße) -> ngröße {
+        // Versatz −1, 0, +1 als Addition modulo Breite/Höhe
+        sei veränderlich anzahl = 0;
+        für dy in [selbst.höhe - 1, 0, 1] {
+            für dx in [selbst.breite - 1, 0, 1] {
+                wenn (dx, dy) != (0, 0) && selbst.lebt((x + dx) % selbst.breite, (y + dy) % selbst.höhe) {
+                    anzahl += 1;
+                }
+            }
+        }
+        anzahl
+    }
+
+    funktion nächste_generation(&selbst) -> Welt {
+        sei veränderlich neu = selbst.klonen();
+        für y in 0..selbst.höhe {
+            für x in 0..selbst.breite {
+                neu.zellen[y * selbst.breite + x] = vergleiche (selbst.lebt(x, y), selbst.lebende_nachbarn(x, y)) {
+                    (wahr, 2 | 3) | (falsch, 3) => wahr,
+                    _ => falsch,
+                };
+            }
+        }
+        neu
+    }
+
+    funktion lebende(&selbst) -> ngröße {
+        selbst.zellen.durchlaufen().filtern(|&&z| z).zählen()
+    }
+}
+
+umsetzung formatierung::Anzeige für Welt {
+    funktion formatierung(&selbst, f: &veränderlich formatierung::Formatierer) -> formatierung::Ergebnis {
+        für zeile in selbst.zellen.stücke(selbst.breite) {
+            sei text: Zeichenkette = zeile.durchlaufen().abbilden(|&z| wenn z { '█' } sonst { '·' }).sammeln();
+            zeile_schreiben!(f, "{text}")?;
+        }
+        Gut(())
+    }
+}
+
+/// Findet die Periode eines Musters: nach wie vielen Generationen es wieder gleich aussieht.
+funktion periode(start: &Welt, höchstens: ngröße) -> Vielleicht<ngröße> {
+    sei veränderlich welt = start.nächste_generation();
+    für n in 1..=höchstens {
+        wenn &welt == start {
+            zurück Etwas(n);
+        }
+        welt = welt.nächste_generation();
+    }
+    Nichts
+}
+
+konstante GLEITER: &text = "
+    .#........
+    ..#.......
+    ###.......
+    ..........
+    ..........
+    ..........
+";
+
+konstante MUSTER: [(&text, &text); 3] = [
+    ("Block", "
+        ......
+        .##...
+        .##...
+        ......
+    "),
+    ("Blinker", "
+        .....
+        ..#..
+        ..#..
+        ..#..
+        .....
+    "),
+    ("Kröte", "
+        ......
+        ......
+        ..###.
+        .###..
+        ......
+        ......
+    "),
+];
+
+funktion haupt() {
+    sei veränderlich welt = Welt::aus_muster(GLEITER);
+    für generation in 0..4 {
+        zeilenausgabe!("Generation {generation} ({} lebende Zellen):", welt.lebende());
+        zeilenausgabe!("{welt}");
+        welt = welt.nächste_generation();
+    }
+
+    // Der Gleiter wandert alle vier Generationen ein Feld schräg nach unten rechts.
+    sei start = Welt::aus_muster(GLEITER);
+    vergleiche periode(&start, 200) {
+        Etwas(n) => zeilenausgabe!("Der Gleiter ist nach {n} Generationen wieder in seiner Ausgangslage (Torus 10 × 6)."),
+        Nichts => zeilenausgabe!("Der Gleiter kommt nicht zurück."),
+    }
+
+    für (name, muster) in MUSTER {
+        sei welt = Welt::aus_muster(muster);
+        vergleiche periode(&welt, 10) {
+            Etwas(1) => zeilenausgabe!("{name:<8} ist ein Stillleben."),
+            Etwas(n) => zeilenausgabe!("{name:<8} schwingt mit Periode {n}."),
+            Nichts => zeilenausgabe!("{name:<8} wiederholt sich nicht."),
+        }
+    }
+}
